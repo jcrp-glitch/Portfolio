@@ -28,6 +28,17 @@ function csrf(req, res, next) {
 
   const sent = (req.body && req.body._csrf) || req.get('x-csrf-token') || '';
   if (!sent || !safeEqual(sent, req.session.csrfToken)) {
+    // Setup is the first write a new admin makes. If the browser has an old
+    // session cookie or stale setup tab, renew the token and return a fresh
+    // form instead of trapping the user on the generic 403 page.
+    if (req.method === 'POST' && req.path === '/admin/setup') {
+      req.session.csrfToken = crypto.randomBytes(32).toString('hex');
+      req.session.flash = { type: 'error', msg: 'Your setup form expired. Please review the form and submit it again.' };
+      return req.session.save((saveErr) => {
+        if (saveErr) return next(saveErr);
+        res.redirect(303, '/admin/setup');
+      });
+    }
     const err = new Error('Invalid or missing CSRF token');
     err.status = 403;
     return next(err);
