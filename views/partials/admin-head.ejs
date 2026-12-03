@@ -1,0 +1,59 @@
+<%- include('head', { robots: 'noindex, nofollow', title: title + ' · Admin' } ) -%>
+<body class="min-h-screen bg-background">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-md focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-background">Skip to content</a>
+<% if (nav) {
+  var links = [
+    ['dashboard', '/admin', 'Dashboard', 'dashboard'],
+    ['profile', '/admin/profile', 'Profile & bio', 'user'],
+    ['projects', '/admin/projects', 'Projects', 'folder'],
+    ['skills', '/admin/skills', 'Skills', 'bolt'],
+    ['experience', '/admin/experience', 'Experience', 'briefcase'],
+    ['education', '/admin/education', 'Education', 'book-open'],
+    ['certificates', '/admin/certificates', 'Certificates', 'award'],
+    ['achievements', '/admin/achievements', 'Achievements', 'star'],
+    ['socials', '/admin/socials', 'Social links', 'link'],
+    ['messages', '/admin/messages', 'Messages', 'mail'],
+    ['security', '/admin/security', 'Security', 'shield']
+  ];
+%>
+<div id="admin-layout" class="lg:grid lg:min-h-screen lg:grid-cols-[16rem_minmax(0,1fr)]">
+  <!-- responsive admin top bar -->
+  <div class="no-print sticky top-0 z-30 flex items-center justify-between border-b bg-background/85 px-4 py-3 backdrop-blur lg:col-span-2">
+    <a href="/admin" class="brand-lockup" aria-label="Portfolio admin home"><img class="brand-logo admin-brand-logo view-transition-brand" src="/static/images/john-clarence-logo-transparent.png" alt="John Clarence P. portfolio">JOHN CLARENCE PINES</a>
+    <div class="flex items-center gap-1">
+      <%- include('theme-toggle') %>
+      <button type="button" class="btn btn-ghost icon" data-sidebar-open aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation"><%- icon('menu', 'h-5 w-5') %></button>
+    </div>
+  </div>
+  <div class="fixed inset-0 z-40 hidden bg-black/60 backdrop-blur-sm lg:hidden" data-sidebar-scrim></div>
+
+  <aside id="sidebar" inert class="no-print fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col gap-6 overflow-y-auto border-r bg-card p-4 transition-transform duration-300 ease-out data-[open=true]:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+    <div class="flex items-center justify-between px-2 pt-1">
+      <a href="/admin" class="brand-lockup" aria-label="Portfolio admin home"><img class="brand-logo admin-brand-logo" src="/static/images/john-clarence-logo-transparent.png" alt="John Clarence P. portfolio"></a>
+      <button type="button" class="btn btn-ghost btn-compact h-8 w-8" data-sidebar-close aria-label="Close navigation"><%- icon('x', 'h-4 w-4') %></button>
+    </div>
+    <nav aria-label="Admin" class="grid gap-1">
+      <% links.forEach(function (l) { %>
+        <a href="<%= l[1] %>" class="nav-link <%= active === l[0] ? 'is-active' : '' %>" <%- active === l[0] ? 'aria-current="page"' : '' %>><%- icon(l[3], 'h-4 w-4') %><%= l[2] %></a>
+      <% }) %>
+    </nav>
+    <div class="mt-auto grid gap-3 border-t pt-4">
+      <a href="/" target="_blank" rel="noopener" class="nav-link"><%- icon('external', 'h-4 w-4') %>View public site</a>
+      <div class="flex items-center justify-between gap-2 px-1">
+        <p class="min-w-0 truncate text-xs text-muted-foreground">Signed in as <strong class="font-semibold text-foreground"><%= adminName %></strong></p>
+      </div>
+      <form action="/admin/logout" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn btn-sm block" type="submit"><%- icon('log-out', 'h-4 w-4') %>Sign out</button>
+      </form>
+    </div>
+  </aside>
+
+  <main id="main" class="min-w-0 px-4 py-8 sm:px-8 lg:px-10 lg:py-10">
+    <div class="mx-auto w-full max-w-5xl animate-pop">
+<% } else { %>
+  <main id="main" class="relative grid min-h-screen place-items-center overflow-hidden px-4 py-12">
+    <div class="absolute inset-0 -z-10" aria-hidden="true"><div class="grid-bg h-full w-full opacity-50"></div></div>
+    <div class="absolute right-4 top-4"><%- include('theme-toggle') %></div>
+<% } %>
+<% if (flash) { %><div class="flash <%= flash.type %> <%= nav ? '' : 'w-full max-w-md' %>" role="status"><%= flash.msg %></div><% } %>

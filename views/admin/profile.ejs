@@ -1,0 +1,42 @@
+<%- include('../partials/admin-head') %>
+<header>
+  <p class="eyebrow">Content</p>
+  <h1 class="mt-3">Profile &amp; bio</h1>
+  <p class="mt-2 text-muted-foreground">Your name, bio, links and portrait shown on the public site.</p>
+</header>
+
+<section class="panel" aria-labelledby="photo-title">
+  <h2 id="photo-title">Profile photo</h2>
+  <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
+    <div class="relative h-44 w-36 shrink-0 overflow-hidden rounded-t-full rounded-b-2xl border bg-muted">
+      <img id="photo-preview" class="portrait-img <%= photoVersion ? '' : 'hidden' %>" alt="Current profile photo" <% if (photoVersion) { %>src="/photo?v=<%= photoVersion %>"<% } %>>
+      <div id="photo-empty" class="grid h-full place-items-center text-muted-foreground <%= photoVersion ? 'hidden' : '' %>"><%- icon('image', 'h-9 w-9') %></div>
+    </div>
+    <div class="min-w-0 flex-1">
+      <p class="max-w-prose text-sm text-muted-foreground">JPEG, PNG or WebP. Drop an image here or browse. Large images are resized automatically before upload.</p>
+      <form class="image-drop mt-4 flex flex-wrap items-center gap-3" action="/admin/profile/photo" method="post" enctype="multipart/form-data" data-photo-form data-photo-drop>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label class="btn cursor-pointer focus-within:ring-2 focus-within:ring-ring"><%- icon('upload', 'h-4 w-4') %>Choose image<input class="sr-only" type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-photo-input></label>
+        <button type="submit" class="btn btn-primary" disabled data-photo-submit>Upload</button>
+        <span class="text-sm text-muted-foreground" role="status" aria-live="polite" data-photo-status></span>
+      </form>
+      <% if (photoVersion) { %>
+      <form class="mt-3" method="post" action="/admin/profile/photo/delete" data-confirm="Remove the profile photo?">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn btn-sm danger" type="submit"><%- icon('trash', 'h-3.5 w-3.5') %>Remove photo</button>
+      </form>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<% if (Object.keys(errors).length) { %><div class="flash error mt-6" role="alert">Please fix the highlighted fields.</div><% } %>
+<form class="panel" method="post" action="/admin/profile">
+  <h2>Details</h2>
+  <div class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <%- include('../partials/fields', { fields: fields, values: values, errors: errors }) %>
+    <div class="mt-6"><button class="btn btn-primary" type="submit"><%- icon('check', 'h-4 w-4') %>Save profile</button></div>
+  </div>
+</form>
+<%- include('../partials/admin-foot') %>

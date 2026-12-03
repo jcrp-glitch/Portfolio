@@ -1,0 +1,30 @@
+<%- include('../partials/admin-head') %>
+<div class="w-full max-w-xl animate-pop">
+  <div class="mb-6 text-center">
+    <p class="eyebrow justify-center">Two-step verification</p>
+    <h1 class="mt-3 text-3xl"><%= heading %></h1>
+  </div>
+  <div class="card p-6 shadow-lg sm:p-8">
+    <ol class="steps">
+      <li>Open <strong class="text-foreground">Microsoft Authenticator</strong> on your phone and tap <strong class="text-foreground">+</strong> &rarr; <strong class="text-foreground">Other account (Google, Facebook, etc.)</strong>.</li>
+      <li>Scan this QR code. (On the same phone? Choose &ldquo;Or enter code manually&rdquo; and type the key below.)</li>
+      <li>Enter the 6-digit code that the app shows to confirm.</li>
+    </ol>
+    <% if (extra) { %><div class="flash error"><%= extra %></div><% } %>
+    <% if (error) { %><div class="flash error" role="alert"><%= error %></div><% } %>
+    <div class="my-6 flex flex-col items-center gap-6 sm:flex-row">
+      <img class="qr shrink-0" src="<%= qr %>" alt="QR code for your authenticator app" width="200" height="200">
+      <div class="min-w-0">
+        <p class="eyebrow">Manual entry key</p>
+        <code class="secret"><%= secret.match(/.{1,4}/g).join(' ') %></code>
+        <p class="text-xs text-muted-foreground">Keep this key private. Anyone with it can generate your codes.</p>
+      </div>
+    </div>
+    <form method="post" action="<%= action %>" autocomplete="off">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="field"><label for="c">6-digit code</label><input id="c" class="code-input" name="code" required autofocus inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="one-time-code"></div>
+      <button class="btn btn-primary block" type="submit"><%- icon('check', 'h-4 w-4') %>Confirm &amp; connect</button>
+    </form>
+  </div>
+</div>
+<%- include('../partials/admin-foot') %>

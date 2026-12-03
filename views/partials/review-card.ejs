@@ -1,0 +1,18 @@
+<%
+  const initials = r.client_name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+  const tagList = h.list(r.tags);
+%>
+<article class="card review spot" data-tilt-soft>
+  <div class="review-top">
+    <%- include('stars', { rating: Number(r.rating) }) %>
+    <% if (r.logo_url) { %><img class="logo" src="<%= r.logo_url %>" alt="<%= r.company %> logo" loading="lazy" decoding="async"><% } %>
+  </div>
+  <q><%= r.content %></q>
+  <div>
+    <div class="tags" style="margin-bottom:1rem"><span class="tag"><%= r.project_category %></span><% tagList.slice(0, 2).forEach((t) => { %><span class="tag"><%= t %></span><% }) %></div>
+    <div class="person">
+      <% if (r.photo_url) { %><img class="avatar" src="<%= r.photo_url %>" alt="<%= r.client_name %>" width="48" height="48" loading="lazy" decoding="async"><% } else { %><span class="avatar" aria-hidden="true"><%= initials %></span><% } %>
+      <div><strong><%= r.client_name %></strong><small><%= r.position %>, <%= r.company %></small></div>
+    </div>
+  </div>
+</article>

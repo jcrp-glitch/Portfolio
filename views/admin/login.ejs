@@ -1,0 +1,18 @@
+<%- include('../partials/admin-head') %>
+<div class="w-full max-w-sm animate-pop">
+  <div class="mb-6 text-center">
+    <p class="eyebrow justify-center">Admin</p>
+    <h1 class="mt-3 text-3xl">Sign in</h1>
+    <p class="mt-2 text-sm text-muted-foreground">Step 1 of 2. Enter your username and password.</p>
+  </div>
+  <div class="card p-6 shadow-lg">
+    <% if (error) { %><div class="flash error" role="alert"><%= error %></div><% } %>
+    <form method="post" action="/admin/login" autocomplete="off">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="field"><label for="u">Username</label><input id="u" name="username" required autofocus autocomplete="username"></div>
+      <div class="field"><label for="p">Password</label><input id="p" type="password" name="password" required autocomplete="current-password"></div>
+      <button class="btn btn-primary block mt-2" type="submit">Continue <%- icon('arrow-right', 'arrow h-4 w-4') %></button>
+    </form>
+  </div>
+</div>
+<%- include('../partials/admin-foot') %>

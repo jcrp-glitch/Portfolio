@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification | Admin</title><meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="/css/app.css"><script src="/js/theme.js"></script></head>
+<body><div class="ambient" aria-hidden="true"></div>
+<main class="login"><form class="card" method="post" action="/admin/two-factor">
+  <div><p class="eyebrow">Two-factor</p><h1 class="h2" style="font-size:2rem;margin-top:.6rem">Enter your code</h1></div>
+  <p class="muted">Use the 6-digit code from your authenticator app, or one of your recovery codes.</p>
+  <% if (error) { %><div class="notice" role="alert"><%= error %></div><% } %>
+  <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+  <div class="field"><label for="code">Code</label><input class="input" id="code" name="code" inputmode="text" autocomplete="one-time-code" required autofocus maxlength="32"></div>
+  <button class="btn btn-primary" type="submit">Verify</button>
+  <a class="link-arrow" href="/admin/login">Start over</a>
+</form></main></body></html>

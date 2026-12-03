@@ -1,0 +1,61 @@
+<%- include('../partials/admin-head' ) %>
+<header>
+  <p class="eyebrow">Overview</p>
+  <h1 class="mt-3">Dashboard</h1>
+  <p class="mt-2 max-w-prose text-muted-foreground">Everything you change here updates the public site instantly.</p>
+</header>
+
+<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <% var stats = [
+       ['/admin/projects', counts.projects, 'Projects', 'folder', false],
+       ['/admin/skills', counts.skills, 'Skills', 'bolt', false],
+       ['/admin/experience', counts.experience, 'Experience', 'briefcase', false],
+       ['/admin/messages', counts.unread, 'Unread messages', 'mail', Number(counts.unread) > 0]
+     ];
+     stats.forEach(function (s, i) { %>
+    <a href="<%= s[0] %>" class="animate-pop group flex items-center justify-between rounded-xl border p-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg <%= s[4] ? 'border-foreground bg-foreground text-background' : 'bg-card' %>">
+      <div>
+        <p class="text-4xl font-semibold tracking-tighter"><%= s[1] %></p>
+        <p class="mt-1 text-sm <%= s[4] ? 'opacity-80' : 'text-muted-foreground' %>"><%= s[2] %></p>
+      </div>
+      <span class="grid h-10 w-10 place-items-center rounded-lg border <%= s[4] ? 'border-background/30' : 'bg-muted' %>"><%- icon(s[3], 'h-5 w-5') %></span>
+    </a>
+  <% }) %>
+</div>
+
+<section class="panel" aria-labelledby="qa">
+  <h2 id="qa">Quick actions</h2>
+  <div class="flex flex-wrap gap-2">
+    <a class="btn btn-primary" href="/admin/projects/new"><%- icon('plus', 'h-4 w-4') %>New project</a>
+    <a class="btn" href="/admin/skills/new"><%- icon('plus', 'h-4 w-4') %>New skill</a>
+    <a class="btn" href="/admin/experience/new"><%- icon('plus', 'h-4 w-4') %>New experience</a>
+    <a class="btn" href="/admin/profile"><%- icon('image', 'h-4 w-4') %>Edit bio &amp; photo</a>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="section-visibility-title">
+  <div class="mb-5">
+    <p class="eyebrow">Public site</p>
+    <h2 id="section-visibility-title" class="mt-3">Section visibility</h2>
+    <p class="mt-2 text-sm text-muted-foreground">Turn portfolio sections on or off. Sections without content stay hidden automatically.</p>
+  </div>
+  <form method="post" action="/admin/sections">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="grid gap-3 md:grid-cols-2">
+      <% sections.forEach(function (section) { %>
+        <label class="section-toggle-card">
+          <span class="min-w-0">
+            <strong class="block"><%= section.label %></strong>
+            <span class="mt-1 block text-sm text-muted-foreground"><%= section.description %></span>
+            <span class="mt-2 block text-xs <%= section.enabled ? (section.hasContent ? 'text-muted-foreground' : 'text-amber-700') : 'text-muted-foreground' %>">
+              <%= section.enabled ? 'On' : 'Off' %><% if (!section.hasContent) { %> - No content yet; hidden on the public site<% } else if (section.count !== null) { %> - <%= section.count %> item<%= section.count === 1 ? '' : 's' %> available<% } %>
+            </span>
+          </span>
+          <span class="section-toggle-control"><input type="checkbox" name="section_<%= section.key %>" <%= section.enabled ? 'checked' : '' %>><span aria-hidden="true"></span><span class="sr-only"><%= section.enabled ? 'On' : 'Off' %></span></span>
+        </label>
+      <% }) %>
+    </div>
+    <div class="mt-5"><button class="btn btn-primary" type="submit"><%- icon('check', 'h-4 w-4') %>Save visibility</button></div>
+  </form>
+</section>
+<%- include('../partials/admin-foot') %>

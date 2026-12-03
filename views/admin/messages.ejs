@@ -1,0 +1,25 @@
+<%- include('../partials/admin-head') %>
+<header>
+  <p class="eyebrow">Inbox</p>
+  <h1 class="mt-3">Messages</h1>
+  <p class="mt-2 text-muted-foreground">Messages sent from the contact form on your site.</p>
+</header>
+<div class="panel flush">
+  <% if (!messages.length) { %><p class="p-8 text-center text-sm text-muted-foreground">No messages yet.</p><% } %>
+  <% messages.forEach(function (m) { %>
+    <div class="item col <%= m.read ? '' : 'unread' %>">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <p><strong class="font-semibold"><%= m.name %></strong> <a class="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline" href="mailto:<%= m.email %>"><%= m.email %></a><% if (!m.read) { %><span class="pill">New</span><% } %></p>
+        <p class="text-xs text-muted-foreground"><%= new Date(m.created_at).toLocaleString('en-US') %></p>
+      </div>
+      <p class="msg"><%= m.message %></p>
+      <div class="actions">
+        <% if (!m.read) { %>
+          <form method="post" action="/admin/messages/<%= m.id %>/read"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-sm" type="submit"><%- icon('check', 'h-3.5 w-3.5') %>Mark read</button></form>
+        <% } %>
+        <form method="post" action="/admin/messages/<%= m.id %>/delete" data-confirm="Delete this message?"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="btn btn-sm danger" type="submit"><%- icon('trash', 'h-3.5 w-3.5') %>Delete</button></form>
+      </div>
+    </div>
+  <% }) %>
+</div>
+<%- include('../partials/admin-foot') %>

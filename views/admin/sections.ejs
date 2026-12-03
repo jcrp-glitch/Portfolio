@@ -1,0 +1,9 @@
+<%- include('_top', { title: 'Section visibility' }) %>
+<div class="page-head"><h1>Section visibility</h1></div>
+<form class="card panel-pad" method="post" action="/admin/sections">
+  <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+  <p class="muted" style="margin-bottom:1rem">Hidden sections disappear from the page and the navigation. Content is kept.</p>
+  <% sections.forEach((s) => { %><label class="check"><input type="checkbox" name="visible" value="<%= s.key %>" <%= visibility[s.key] ? 'checked' : '' %>><%= s.label %></label><% }) %>
+  <button class="btn btn-primary" style="margin-top:1rem" type="submit">Save</button>
+</form>
+<%- include('_bottom') %>

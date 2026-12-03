@@ -1,0 +1,28 @@
+<%- include('../partials/admin-head') %>
+<header>
+  <p class="eyebrow"><%= resource.plural %></p>
+  <h1 class="mt-3"><%= title %></h1>
+</header>
+<% if (Object.keys(errors).length) { %><div class="flash error mt-6" role="alert">Please fix the highlighted fields.</div><% } %>
+<% if (cloudinaryError) { %><div class="flash error mt-6" role="alert"><strong>Cloudinary image upload failed.</strong> <%= cloudinaryError %> Your project has not been saved. Check the connection and retry.</div><% } %>
+<form class="panel" method="post" enctype="multipart/form-data" action="/admin/<%= key %><%= id ? '/' + id : '' %>">
+  <div class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <% if (key === 'projects') { %>
+      <section class="mb-5 rounded-lg border p-4" aria-label="Cloudinary status">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div><p class="font-medium">Project image storage</p><p class="text-sm text-muted-foreground"><%= cloudinaryConfigured ? 'New and existing project images are stored on Cloudinary. Cover collages are generated from those images.' : 'Cloudinary is not configured. Add CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET to .env.' %></p></div>
+          <% if (cloudinaryConfigured) { %><button class="btn" type="button" data-cloudinary-check>Check connection</button><% } %>
+        </div>
+        <p class="mt-2 text-sm" data-cloudinary-status aria-live="polite"><%= cloudinaryConfigured ? 'Connection has not been checked in this session.' : 'Uploads will use local storage until Cloudinary is configured.' %></p>
+      </section>
+    <% } %>
+    <%- include('../partials/fields', { fields: fields, values: values, errors: errors }) %>
+    <% if (key === 'reviews') { %><section class="review-preview-wrap" aria-labelledby="review-preview-title"><p class="eyebrow" id="review-preview-title">Live preview</p><article class="review-card review-featured" data-review-preview><div class="review-person"><img class="review-avatar" data-preview-photo alt="" hidden><span class="review-avatar review-initials" data-preview-initials aria-hidden="true">JC</span><div><h3 data-preview-name>Client name</h3><p data-preview-meta>Position · Company</p></div></div><p class="review-stars" data-preview-rating aria-label="5 out of 5 stars">★★★★★</p><blockquote data-preview-content>Your client’s review will appear here.</blockquote><span class="tag mt-4" data-preview-tag hidden></span></article></section><% } %>
+    <div class="mt-6 flex flex-wrap gap-2">
+      <button class="btn btn-primary" type="submit"><%- icon('check', 'h-4 w-4') %>Save</button>
+      <a class="btn" href="/admin/<%= key %>">Cancel</a>
+    </div>
+  </div>
+</form>
+<%- include('../partials/admin-foot') %>

@@ -1,0 +1,422 @@
+<%
+  var desc = profile.bio || profile.headline;
+  var initials = profile.name.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+  var nameWords = profile.name.split(/\s+/).filter(Boolean);
+  var navLinks = [['about', 'About'], ['projects', 'Projects'], ['skills', 'Skills'], ['experience', 'Experience'], ['education', 'Education'], ['certificates', 'Certificates'], ['achievements', 'Achievements'], ['reviews', 'Reviews'], ['contact', 'Contact']].filter(function (l) { return visibleSections[l[0]]; });
+
+  // Tech names for the marquee strip (skills + project tech), repeated so one row always fills the screen.
+  var names = [];
+  if (visibleSections.skills) Object.keys(skillGroups).forEach(function (c) { skillGroups[c].forEach(function (s) { names.push(s.name); }); });
+  if (visibleSections.projects) techFilters.forEach(function (t) { if (names.indexOf(t) === -1) names.push(t); });
+  var row = [];
+  while (names.length && row.length < 12) row = row.concat(names);
+-%>
+<%- include('partials/head') %>
+<body class="public-page min-h-screen">
+  <div class="intro-loader" data-intro-loader role="status" aria-label="Loading portfolio">
+    <div class="intro-loader-emblem" aria-hidden="true">
+      <span class="intro-loader-ring"></span>
+      <img src="/static/images/john-clarence-logo-transparent.png" alt="" class="intro-loader-logo">
+    </div>
+    <span class="intro-loader-caption">Loading portfolio</span>
+  </div>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-md focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-background">Skip to content</a>
+  <div class="progress fixed left-0 top-0 z-[120] h-0.5 w-full origin-left scale-x-0 bg-foreground" aria-hidden="true"></div>
+
+  <!-- ============================== NAVIGATION ============================== -->
+  <header class="fixed inset-x-0 top-3 z-[120] flex justify-center px-3" data-nav>
+    <nav aria-label="Primary" class="glass flex w-full max-w-6xl items-center justify-between gap-3 rounded-full py-1.5 pl-5 pr-1.5 shadow-lg shadow-black/10 transition duration-300 data-[scrolled=true]:border-foreground/30">
+      <a href="#top" class="brand-lockup" aria-label="<%= profile.name %> - home"><img class="brand-logo view-transition-brand" src="/static/images/john-clarence-logo-transparent.png" alt="<%= profile.name %>"></a>
+      <div class="flex shrink-0 items-center gap-1">
+        <%- include('partials/theme-toggle') %>
+        <% if (navLinks.length) { %>
+        <button type="button" data-menu-toggle class="btn btn-ghost btn-pill icon" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation">
+          <%- icon('menu', 'i-open h-4 w-4') %><%- icon('x', 'i-close hidden h-4 w-4') %>
+        </button>
+        <% } %>
+      </div>
+    </nav>
+  </header>
+  <% if (navLinks.length) { %><button type="button" class="nav-scrim" data-menu-close aria-label="Close navigation" tabindex="-1"></button><% } %>
+  <% if (navLinks.length) { %>
+  <div id="mobile-menu" class="nav-drawer glass" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" tabindex="-1" inert>
+    <div class="flex items-center justify-between border-b px-5 py-4">
+      <div><p class="font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">Navigate</p><img class="brand-logo drawer-brand mt-2" src="/static/images/john-clarence-logo-transparent.png" alt="<%= profile.name %>"></div>
+      <button type="button" class="btn btn-ghost btn-pill icon" data-menu-close aria-label="Close navigation"><%- icon('x', 'h-4 w-4') %></button>
+    </div>
+    <nav aria-label="Site sections" class="p-3 sm:p-5">
+      <ul class="grid gap-1">
+        <% navLinks.forEach(function (l, i) { %><li><a href="#<%= l[0] %>" data-spy class="nav-drawer-link"><span class="font-mono text-xs text-muted-foreground">0<%= i + 1 %></span><span><%= l[1] %></span><%- icon('arrow-up-right', 'ml-auto h-4 w-4 opacity-50') %></a></li><% }) %>
+      </ul>
+      <% if (visibleSections.about && socials.length) { %><div class="mt-5 border-t px-2 pt-4"><p class="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">Elsewhere</p><div class="flex flex-wrap gap-2"><% socials.forEach(function (s) { %><a class="btn btn-sm btn-pill" href="<%= s.url %>" target="_blank" rel="noopener noreferrer"><%= s.name %><%- icon('arrow-up-right', 'h-3 w-3') %></a><% }) %></div></div><% } %>
+    </nav>
+  </div>
+  <% } %>
+
+  <% if (!visibleSections.hero) { %><span id="top" class="absolute top-0" aria-hidden="true"></span><% } %>
+  <main id="main">
+    <!-- ================================ HERO ================================ -->
+    <% if (visibleSections.hero) { %>
+    <section id="top" class="hero relative isolate flex min-h-[100svh] items-center overflow-hidden pb-24 pt-32 sm:pt-36" aria-labelledby="hero-title" data-anim="fade">
+      <div class="hero-spotlight" aria-hidden="true"></div>
+      <div class="grid-bg pointer-events-none absolute inset-0 -z-10 opacity-30" aria-hidden="true"></div>
+      <div class="absolute -right-24 top-20 -z-10" aria-hidden="true"><div class="h-72 w-72 animate-float-slow rounded-full bg-foreground/10 blur-3xl sm:h-[26rem] sm:w-[26rem]"></div></div>
+      <div class="absolute -left-20 bottom-10 -z-10" aria-hidden="true"><div class="h-56 w-56 animate-float-slow rounded-full bg-foreground/[0.07] blur-3xl [animation-delay:-5s]"></div></div>
+
+      <div class="container grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
+        <div>
+          <% if (profile.available) { %>
+          <p class="inline-flex items-center gap-2.5 rounded-full border bg-background/60 px-3.5 py-1.5 text-xs font-medium backdrop-blur" data-anim="blur">
+            <span class="relative flex h-2 w-2"><span class="absolute inset-0 animate-ping2 rounded-full bg-foreground/60"></span><span class="relative h-2 w-2 rounded-full bg-foreground"></span></span>
+            Available for new projects
+          </p>
+          <% } %>
+
+          <p class="hero-role" data-anim="up"><%= profile.headline %></p>
+          <h1 id="hero-title" class="mt-3 text-display">
+            <% nameWords.forEach(function (w, i) { %><span class="word"><span class="word-in"><%= w %></span></span><%= i < nameWords.length - 1 ? ' ' : '' %><% }) %>
+          </h1>
+
+          <p class="mt-5 text-subhead text-muted-foreground" data-anim="up" data-delay="300">
+            I build <span class="text-foreground" data-words="<%= profile.hero_words %>"><span class="t"></span><span class="ml-0.5 inline-block h-[0.85em] w-[0.07em] translate-y-[0.1em] animate-blink bg-foreground" aria-hidden="true"></span></span>
+          </p>
+
+          <p class="mt-6 max-w-prose text-lead text-muted-foreground" data-anim="up" data-delay="260"><%= profile.bio || profile.headline %></p>
+
+          <div class="mt-9 flex flex-wrap gap-3" data-anim="up" data-delay="340">
+            <% if (visibleSections.projects) { %><a href="#projects" class="btn btn-primary btn-lg btn-pill">View my work <%- icon('arrow-right', 'arrow h-4 w-4') %></a><% } %>
+            <% if (visibleSections.contact) { %><a href="#contact" class="btn btn-lg btn-pill">Get in touch</a><% } %>
+            <% if (profile.resume_url) { %><a href="<%= profile.resume_url %>" class="btn btn-ghost btn-lg btn-pill" target="_blank" rel="noopener noreferrer">Resume <%- icon('arrow-up-right', 'h-4 w-4') %></a><% } %>
+          </div>
+        </div>
+
+        <!-- portrait -->
+        <div class="portrait-wrap relative mx-auto w-full max-w-[17rem] sm:max-w-sm lg:ml-auto lg:mr-0">
+          <div class="hero-orbit" aria-hidden="true"><span></span><span></span><i></i></div>
+          <div class="relative z-10" data-anim="zoom" data-delay="180">
+            <div class="absolute -inset-4 -z-10 animate-float-slow rounded-t-full rounded-b-[2.5rem] border border-foreground/15" aria-hidden="true"></div>
+            <div class="portrait-frame relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2rem] border bg-muted shadow-2xl shadow-black/30 transition-transform duration-300 ease-out">
+              <% if (photoVersion) { %>
+                <img class="portrait-img" src="/photo?v=<%= photoVersion %>" alt="Portrait of <%= profile.name %>" width="640" height="800" fetchpriority="high" decoding="async">
+              <% } else { %>
+                <div class="grid h-full place-items-center"><span class="text-stroke text-[7rem] font-bold leading-none tracking-tighter sm:text-[9rem]" aria-hidden="true"><%= initials %></span></div>
+              <% } %>
+            </div>
+            <% if (profile.location) { %><span class="float-tag absolute -left-3 top-[16%] animate-float sm:-left-8"><%- icon('pin', 'h-3.5 w-3.5') %><%= profile.location %></span><% } %>
+            <% if (visibleSections.projects) { %><span class="float-tag absolute -right-2 bottom-[14%] animate-float [animation-delay:-3s] sm:-right-8"><%- icon('folder', 'h-3.5 w-3.5') %><span><%= projects.length %> projects</span></span><% } %>
+          </div>
+        </div>
+      </div>
+
+      <% if (navLinks.length) { var nextLink = navLinks[0]; %><a href="#<%= visibleSections.about ? 'about' : nextLink[0] %>" class="absolute bottom-6 left-1/2 hidden h-10 w-6 -translate-x-1/2 rounded-full border-[1.5px] border-foreground/30 sm:block" aria-label="Scroll to <%= visibleSections.about ? 'About' : nextLink[1] %>">
+        <span class="absolute left-1/2 top-2 h-2 w-[3px] -translate-x-1/2 animate-wheel rounded-full bg-foreground"></span>
+      </a><% } %>
+    </section>
+    <% } %>
+
+    <!-- ============================== MARQUEE =============================== -->
+    <% if (row.length) { %>
+    <div class="marquee border-y py-5" aria-hidden="true" data-anim="fade">
+      <div class="marquee-mask overflow-hidden">
+        <div class="marquee-track flex w-max animate-marquee">
+          <% [0, 1].forEach(function () { %>
+          <ul class="flex shrink-0 items-center">
+            <% row.forEach(function (n) { %><li class="flex items-center whitespace-nowrap px-6 font-mono text-sm uppercase tracking-widest text-muted-foreground"><span class="mr-12 h-1 w-1 rounded-full bg-foreground/40"></span><%= n %></li><% }) %>
+          </ul>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+    <% } %>
+
+    <!-- ================================ ABOUT =============================== -->
+    <% if (visibleSections.about) { %>
+    <section id="about" class="py-24 sm:py-32" aria-labelledby="about-title" data-anim="fade">
+      <div class="container grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+        <div data-anim="left">
+          <p class="eyebrow">About</p>
+          <h2 id="about-title" class="mt-4 text-section" data-text-reveal><%= profile.headline %></h2>
+          <div class="mt-8 max-w-prose space-y-5 text-lead text-muted-foreground">
+            <% (profile.about || '').split(/\n{2,}/).filter(Boolean).forEach(function (para) { %><p><%= para %></p><% }) %>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-2">
+            <% if (!socials.length) { %>
+              <% if (profile.github) { %><a class="btn btn-sm btn-pill" href="<%= profile.github %>" target="_blank" rel="noopener noreferrer">GitHub <%- icon('arrow-up-right', 'h-3.5 w-3.5') %></a><% } %>
+              <% if (profile.linkedin) { %><a class="btn btn-sm btn-pill" href="<%= profile.linkedin %>" target="_blank" rel="noopener noreferrer">LinkedIn <%- icon('arrow-up-right', 'h-3.5 w-3.5') %></a><% } %>
+              <% if (profile.twitter) { %><a class="btn btn-sm btn-pill" href="<%= profile.twitter %>" target="_blank" rel="noopener noreferrer">X / Twitter <%- icon('arrow-up-right', 'h-3.5 w-3.5') %></a><% } %>
+            <% } %>
+            <% socials.forEach(function (s) { %><a class="btn btn-sm btn-pill" href="<%= s.url %>" target="_blank" rel="noopener noreferrer"><% if (s.icon) { %><%- icon(s.icon, 'h-3.5 w-3.5') %><% } %><%= s.name %> <%- icon('arrow-up-right', 'h-3.5 w-3.5') %></a><% }) %>
+          </div>
+        </div>
+
+        <div class="grid content-start gap-4" data-stagger="120" data-cols="1">
+          <% if (profile.location) { %>
+          <div data-anim="right"><div class="fact p-5 transition duration-300 hover:-translate-y-0.5 hover:border-foreground/40"><p class="eyebrow">Based in</p><p class="mt-2 text-title"><%= profile.location %></p></div></div>
+          <% } %>
+          <% if (visibleSections.projects) { %><div data-anim="right"><div class="fact p-5 transition duration-300 hover:-translate-y-0.5 hover:border-foreground/40"><p class="eyebrow">Projects</p><p class="mt-2 text-title"><span data-counter="<%= projects.length %>"><%= projects.length %></span> showcased</p></div></div><% } %>
+          <% if (visibleSections.experience) { %><div data-anim="right"><div class="fact p-5 transition duration-300 hover:-translate-y-0.5 hover:border-foreground/40"><p class="eyebrow">Experience</p><p class="mt-2 text-title"><span data-counter="<%= experience.length %>"><%= experience.length %></span> roles</p></div></div><% } %>
+          <% if (profile.email) { %>
+          <div data-anim="right"><div class="fact p-5 transition duration-300 hover:-translate-y-0.5 hover:border-foreground/40"><p class="eyebrow">Email</p><p class="mt-2 break-all text-title"><%= profile.email %></p></div></div>
+          <% } %>
+        </div>
+      </div>
+    </section>
+    <% } %>
+
+    <!-- =============================== PROJECTS ============================= -->
+    <% if (visibleSections.projects) { %>
+    <section id="projects" class="bg-background py-24 sm:py-32" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Selected work</p>
+          <h2 id="projects-title" class="mt-4 text-section" data-text-reveal>Projects</h2>
+          <p class="mt-4 text-lead text-muted-foreground">A selection of things I have designed and built. Click a card for details.</p>
+        </div>
+
+        <% if (techFilters.length) { %>
+        <div class="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter projects by technology">
+          <button type="button" class="chip active" data-filter="*" aria-pressed="true">All</button>
+          <% techFilters.forEach(function (t) { %><button type="button" class="chip" data-filter="<%= t %>" aria-pressed="false"><%= t %></button><% }) %>
+        </div>
+        <% } %>
+
+        <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-project-grid>
+          <% projects.forEach(function (p) {
+               var projectImages = [];
+               if (p.image_url) projectImages.push(p.image_url);
+               (p.gallery_urls || []).forEach(function (src) { if (src && projectImages.indexOf(src) === -1) projectImages.push(src); });
+             %>
+          <li class="project-item" data-project-card>
+            <article class="project group flex h-full cursor-pointer flex-col overflow-hidden text-left shadow-sm transition duration-300 ease-out hover:border-foreground/50 hover:shadow-2xl" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open details for <%= p.title %>" data-tech="<%= (p.tech || []).join('|') %>">
+              <% if (p.cover_url) { %><div class="thumb"><img src="<%= p.cover_url %>" alt="" loading="lazy"><span class="cover-count"><%= projectImages.length %> images</span></div>
+              <% } else if (projectImages.length) { %>
+              <div class="thumb project-cover project-cover--<%= p.cover_template || 'editorial' %>" aria-hidden="true">
+                <% projectImages.slice(0, p.cover_template === 'grid' ? 4 : 3).forEach(function (src, imageIndex) { %><span class="cover-tile"><img src="<%= src %>" alt="" loading="lazy"></span><% }) %>
+                <% if (projectImages.length > 1) { %><span class="cover-count"><%= projectImages.length %> images</span><% } %>
+              </div>
+              <% } else { %><div class="thumb"><span class="text-stroke text-6xl font-bold tracking-tighter" aria-hidden="true"><%= p.title.charAt(0) %></span></div><% } %>
+              <div class="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+                <h3 class="flex items-start justify-between gap-3 text-title"><span><%= p.title %></span><% if (p.featured) { %><span class="tag shrink-0 uppercase tracking-wider">Featured</span><% } %></h3>
+                <p class="text-sm text-muted-foreground"><%= p.summary %></p>
+                <ul class="mt-auto flex flex-wrap gap-1.5 pt-2"><% (p.tech || []).forEach(function (t) { %><li class="tag"><%= t %></li><% }) %></ul>
+              </div>
+              <div class="detail" hidden>
+                <% if (projectImages.length) { %>
+                <section class="project-gallery" data-project-gallery aria-label="<%= p.title %> image gallery">
+                  <div class="gallery-toolbar"><p class="eyebrow">Project gallery</p><div class="gallery-controls"><span data-gallery-count aria-live="polite"></span><button class="gallery-control" type="button" data-gallery-step="-1" aria-label="Previous image"><%- icon('arrow-left', 'h-4 w-4') %></button><button class="gallery-control" type="button" data-gallery-step="1" aria-label="Next image"><%- icon('arrow-right', 'h-4 w-4') %></button></div></div>
+                  <div class="gallery-track" data-gallery-track tabindex="0" role="region" aria-label="Scroll through project images">
+                    <% projectImages.forEach(function (src, imageIndex) { %><figure class="gallery-slide<%= imageIndex === 0 ? ' is-active' : '' %>" data-gallery-slide><button class="gallery-image" type="button" data-gallery-select aria-label="Show image <%= imageIndex + 1 %> of <%= projectImages.length %> for <%= p.title %>" aria-current="<%= imageIndex === 0 ? 'true' : 'false' %>"><img src="<%= src %>" alt="<%= p.title %>, image <%= imageIndex + 1 %>" loading="lazy"></button></figure><% }) %>
+                  </div>
+                </section>
+                <% } %>
+                <div class="p-6 sm:p-8">
+                  <h3 class="text-2xl tracking-tight sm:text-3xl"><%= p.title %></h3>
+                  <p class="mt-2 text-muted-foreground"><%= p.summary %></p>
+                  <p class="mt-5 whitespace-pre-line leading-relaxed"><%= p.description || p.summary %></p>
+                  <ul class="mt-6 flex flex-wrap gap-1.5"><% (p.tech || []).forEach(function (t) { %><li class="tag"><%= t %></li><% }) %></ul>
+                  <div class="mt-7 flex flex-wrap gap-3">
+                    <% if (p.live_url) { %><a class="btn btn-primary btn-pill" href="<%= p.live_url %>" target="_blank" rel="noopener noreferrer">Live demo <%- icon('arrow-up-right', 'h-4 w-4') %></a><% } %>
+                    <% if (p.repo_url) { %><a class="btn btn-pill" href="<%= p.repo_url %>" target="_blank" rel="noopener noreferrer">GitHub</a><% } %>
+                    <% if (p.video_url) { %><a class="btn btn-pill" href="<%= p.video_url %>" target="_blank" rel="noopener noreferrer">Video instructions / demo <%- icon('arrow-up-right', 'h-4 w-4') %></a><% } %>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </li>
+          <% }) %>
+        </ul>
+        <% if (!projects.length) { %><p class="mt-10 text-muted-foreground">No projects yet.</p><% } %>
+      </div>
+    </section>
+    <% } %>
+
+    <!-- ================================ SKILLS ============================== -->
+    <% if (visibleSections.skills) { %>
+    <section id="skills" class="border-y bg-muted/40 py-24 sm:py-32" aria-labelledby="skills-title" data-anim="fade">
+      <div class="container">
+        <div class="max-w-2xl" data-anim="up">
+          <p class="eyebrow">Skills</p>
+          <h2 id="skills-title" class="mt-4 text-section" data-text-reveal>Tools I work with</h2>
+          <p class="mt-4 text-lead text-muted-foreground">The technologies I use every day to design, build and ship.</p>
+        </div>
+        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-stagger="120">
+          <% Object.keys(skillGroups).forEach(function (cat) { %>
+          <div data-anim="zoom">
+            <div class="skill-card h-full p-6">
+              <h3 class="mb-6 font-mono text-overline uppercase text-muted-foreground"><%= cat %></h3>
+              <ul class="space-y-5">
+                <% skillGroups[cat].forEach(function (s) { %>
+                <li>
+                  <div class="mb-2 flex items-baseline justify-between gap-4 text-sm"><span class="font-medium"><%= s.name %></span><span class="font-mono text-xs text-muted-foreground"><span data-counter="<%= s.level %>" data-suffix="%"><%= s.level %>%</span></span></div>
+                  <div class="bar" role="progressbar" aria-valuenow="<%= s.level %>" aria-valuemin="0" aria-valuemax="100" aria-label="<%= s.name %> proficiency"><div class="bar-fill" data-bar="<%= s.level %>"></div></div>
+                </li>
+                <% }) %>
+              </ul>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+      </div>
+    </section>
+    <% } %>
+
+    <!-- ============================== EXPERIENCE ============================ -->
+    <% if (visibleSections.experience) { %>
+    <section id="experience" class="py-24 sm:py-32" aria-labelledby="experience-title" data-anim="fade">
+      <div class="container">
+        <div class="max-w-2xl" data-anim="up">
+          <p class="eyebrow">Experience</p>
+          <h2 id="experience-title" class="mt-4 text-section" data-text-reveal>Where I have worked</h2>
+        </div>
+        <ol class="timeline relative mt-14 max-w-3xl pl-8">
+          <span class="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-border" aria-hidden="true"></span>
+          <span class="timeline-line" aria-hidden="true"></span>
+          <% experience.forEach(function (e) { %>
+          <li class="t-item relative pb-12 last:pb-0" data-anim="up">
+            <span class="t-dot" aria-hidden="true"></span>
+            <p class="font-mono text-xs uppercase tracking-widest text-muted-foreground"><%= e.start_date %> &mdash; <%= e.end_date || 'Present' %></p>
+            <h3 class="mt-2 text-title"><%= e.role %></h3>
+            <p class="mt-1 text-sm font-medium text-muted-foreground"><%= e.company %><%= e.location ? ' | ' + e.location : '' %></p>
+            <p class="mt-4 max-w-prose whitespace-pre-line text-muted-foreground"><%= e.description %></p>
+          </li>
+          <% }) %>
+        </ol>
+      </div>
+    </section>
+    <% } %>
+
+    <% if (visibleSections.education) { %>
+    <section id="education" class="border-y bg-muted/30 py-24 sm:py-32" aria-labelledby="education-title" data-anim="fade">
+      <div class="container">
+        <div data-anim="up"><p class="eyebrow">Learning</p><h2 id="education-title" class="mt-4 text-section" data-text-reveal>Education</h2></div>
+        <div class="mt-10 grid gap-5 md:grid-cols-2" data-stagger="100">
+          <% education.forEach(function (e) { %><article class="card depth-card overflow-hidden" data-anim="up">
+            <% if (e.image_url) { %><img class="max-h-64 w-full object-cover" src="<%= e.image_url %>" alt="" loading="lazy"><% } %>
+            <div class="p-6"><p class="font-mono text-xs uppercase tracking-widest text-muted-foreground"><%= e.start_date %><%= e.end_date ? ' - ' + e.end_date : '' %></p><h3 class="mt-2"><%= e.degree %></h3><p class="mt-1 text-muted-foreground"><%= e.institution %><%= e.field ? ' | ' + e.field : '' %></p><% if (e.description) { %><p class="mt-4 whitespace-pre-line text-sm text-muted-foreground"><%= e.description %></p><% } %></div>
+          </article><% }) %>
+        </div>
+        <% if (!education.length) { %><p class="mt-8 text-muted-foreground">Education details will appear here.</p><% } %>
+      </div>
+    </section>
+    <% } %>
+
+    <% if (visibleSections.certificates) { %>
+    <section id="certificates" class="py-24 sm:py-32" aria-labelledby="certificates-title" data-anim="fade">
+      <% var firstCertificate = certificates[0]; %>
+      <div class="container"><div class="max-w-2xl"><p class="eyebrow">Credentials</p><h2 id="certificates-title" class="mt-4 text-section">Certificates</h2><p class="mt-4 text-lead text-muted-foreground">A collection of learning milestones and professional credentials.</p></div>
+        <div class="certificate-showcase mt-10" data-certificate-showcase>
+          <div class="certificate-feature-grid">
+            <div class="certificate-stage" data-certificate-stage role="group" aria-label="Interactive certificate stack. Click the front certificate to advance.">
+              <span class="certificate-stage-label" aria-hidden="true">SELECTED CREDENTIAL</span>
+              <div class="certificate-deck" data-certificate-deck>
+                <% certificates.forEach(function (c, i) { %>
+                  <button class="certificate-deck-card<%= i === 0 ? ' is-active' : ' is-behind' %>" type="button" data-certificate-card data-index="<%= i %>" data-title="<%= c.title %>" data-issuer="<%= c.issuer || '' %>" data-date="<%= c.issue_date || '' %>" data-description="<%= c.description || '' %>" data-image="<%= c.image_url || '' %>" data-credential="<%= c.credential_url || '' %>" aria-current="<%= i === 0 ? 'true' : 'false' %>" aria-label="<%= i === 0 ? (certificates.length > 1 ? 'Currently displayed. Click to view the next certificate.' : 'Selected certificate: ' + c.title) : 'Certificate in stack: ' + c.title %>" tabindex="<%= i === 0 ? '0' : '-1' %>">
+                    <% if (c.image_url) { %><img src="<%= c.image_url %>" alt="<%= c.title %> certificate" loading="<%= i === 0 ? 'eager' : 'lazy' %>" decoding="async"><% } else { %><span class="certificate-artwork-placeholder"><%- icon('award', 'h-12 w-12') %><span>Certificate artwork</span></span><% } %>
+                  </button>
+                <% }) %>
+              </div>
+              <span class="certificate-stage-index" data-certificate-stage-index aria-live="polite">01 / <%= String(certificates.length).padStart(2, '0') %></span>
+            </div>
+
+            <div class="certificate-details-panel" data-certificate-details aria-live="polite" aria-atomic="true">
+              <p class="eyebrow">Certificate details</p>
+              <div class="certificate-details-content" data-certificate-details-content>
+                <h3 class="mt-5 text-2xl tracking-tight sm:text-3xl" data-certificate-title><%= firstCertificate.title %></h3>
+                <p class="certificate-meta mt-3 text-sm text-muted-foreground" data-certificate-meta <%= firstCertificate.issuer || firstCertificate.issue_date ? '' : 'hidden' %>><span data-certificate-issuer><%= firstCertificate.issuer %></span><span data-certificate-meta-separator <%= firstCertificate.issuer && firstCertificate.issue_date ? '' : 'hidden' %> aria-hidden="true">&nbsp;&middot;&nbsp;</span><span data-certificate-date><%= firstCertificate.issue_date %></span></p>
+                <p class="mt-6 whitespace-pre-line leading-relaxed text-muted-foreground" data-certificate-description <%= firstCertificate.description ? '' : 'hidden' %>><%= firstCertificate.description %></p>
+                <a class="mt-7 inline-flex w-fit items-center gap-2 text-sm font-medium text-muted-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-foreground" data-certificate-image-link href="<%= firstCertificate.image_url || '#' %>" <%= firstCertificate.image_url ? '' : 'hidden' %> target="_blank" rel="noopener noreferrer">Open full-size artwork <%- icon('external', 'h-4 w-4') %></a>
+                <a class="btn btn-primary btn-pill mt-8 w-fit" data-certificate-credential href="<%= firstCertificate.credential_url || '#' %>" <%= firstCertificate.credential_url ? '' : 'hidden' %> target="_blank" rel="noopener noreferrer">View credential <%- icon('arrow-up-right', 'h-4 w-4') %></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="certificate-picker-wrap mt-7">
+            <p class="mb-3 font-mono text-xs uppercase tracking-[.18em] text-muted-foreground">Browse credentials <span class="ml-2" data-certificate-count><%= certificates.length %> total</span></p>
+            <div class="certificate-picker" role="group" aria-label="Choose a certificate">
+              <% certificates.forEach(function (c, i) { %>
+                <button class="certificate-choice<%= i === 0 ? ' is-selected' : '' %>" type="button" data-certificate-select data-index="<%= i %>" aria-pressed="<%= i === 0 ? 'true' : 'false' %>" aria-label="Select <%= c.title %>">
+                  <span class="certificate-choice-thumb"><% if (c.image_url) { %><img src="<%= c.image_url %>" alt="" loading="lazy"><% } else { %><span><%- icon('award', 'h-5 w-5') %></span><% } %></span>
+                  <span class="certificate-choice-copy"><strong><%= c.title %></strong><small><%= c.issuer || c.issue_date || 'Certificate' %></small></span>
+                  <span class="certificate-choice-indicator" aria-hidden="true"><%- icon('arrow-up-right', 'h-4 w-4') %></span>
+                </button>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <% } %>
+
+    <% if (visibleSections.achievements) { %>
+    <section id="achievements" class="border-y bg-muted/30 py-24 sm:py-32" aria-labelledby="achievements-title" data-anim="fade">
+      <div class="container"><div data-anim="up"><p class="eyebrow">Milestones</p><h2 id="achievements-title" class="mt-4 text-section" data-text-reveal>Achievements</h2></div>
+        <div class="mt-10 grid gap-5 md:grid-cols-2" data-stagger="100">
+          <% achievements.forEach(function (a) { %><article class="card depth-card overflow-hidden" data-anim="up">
+            <% if (a.image_url) { %><img class="max-h-64 w-full object-cover" src="<%= a.image_url %>" alt="" loading="lazy"><% } %>
+            <div class="p-6"><p class="font-mono text-xs uppercase tracking-widest text-muted-foreground"><%= a.organization %><%= a.date ? ' | ' + a.date : '' %></p><h3 class="mt-2"><%= a.title %></h3><% if (a.description) { %><p class="mt-4 whitespace-pre-line text-muted-foreground"><%= a.description %></p><% } %></div>
+          </article><% }) %>
+        </div>
+        <% if (!achievements.length) { %><p class="mt-8 text-muted-foreground">Achievements will appear here.</p><% } %>
+      </div>
+    </section>
+    <% } %>
+
+    <% if (visibleSections.reviews && reviews.length) { %>
+    <section id="reviews" class="border-y bg-muted/30 py-24 sm:py-32" aria-labelledby="reviews-title" data-anim="fade">
+      <div class="container">
+        <div class="mx-auto max-w-2xl text-center"><p class="eyebrow">Kind words</p><h2 id="reviews-title" class="mt-4 text-section" data-text-reveal>Client reviews</h2><p class="mt-4 text-lead text-muted-foreground">A few thoughts from people I’ve had the pleasure of working with.</p></div>
+        <% var featuredReviews = reviews.filter(function (r) { return Boolean(r.featured); }); %>
+        <% if (featuredReviews.length) { %><div class="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-2" data-stagger="100"><% featuredReviews.forEach(function (r) { %><article class="review-card review-featured" data-anim="up"><div class="review-person"><% if (r.photo_url) { %><img class="review-avatar" src="<%= r.photo_url %>" alt="" loading="lazy" width="48" height="48"><% } else { %><span class="review-avatar review-initials" aria-hidden="true"><%= r.client_name.split(/\s+/).slice(0,2).map(function (x) { return x[0]; }).join('') %></span><% } %><div><h3><%= r.client_name %></h3><p><%= [r.position, r.company].filter(Boolean).join(' · ') %></p></div><% if (r.logo_url) { %><img class="review-logo" src="<%= r.logo_url %>" alt="<%= r.company %> logo" loading="lazy"><% } %></div><p class="review-stars" aria-label="<%= r.rating %> out of 5 stars"><% for (var s=0;s<r.rating;s++) { %>★<% } %></p><blockquote>“<%= r.content %>”</blockquote><% if (r.project_tag) { %><span class="tag mt-4"><%= r.project_tag %></span><% } %></article><% }) %></div><% } %>
+        <% var marqueeReviews = reviews.filter(function (r) { return !r.featured; }); if (marqueeReviews.length) { %>
+        <div class="review-marquee mt-10" aria-label="Client reviews marquee"><div class="review-track"><% [0,1].forEach(function (copyIndex) { %><div class="review-row" <%= copyIndex ? 'aria-hidden="true"' : '' %>><% marqueeReviews.forEach(function (r) { %><article class="review-card"><div class="review-person"><% if (r.photo_url) { %><img class="review-avatar" src="<%= r.photo_url %>" alt="" loading="lazy" width="40" height="40"><% } else { %><span class="review-avatar review-initials" aria-hidden="true"><%= r.client_name.split(/\s+/).slice(0,2).map(function (x) { return x[0]; }).join('') %></span><% } %><div><h3><%= r.client_name %></h3><p><%= [r.position, r.company].filter(Boolean).join(' · ') %></p></div><% if (r.logo_url) { %><img class="review-logo" src="<%= r.logo_url %>" alt="<%= r.company %> logo" loading="lazy"><% } %></div><p class="review-stars" aria-label="<%= r.rating %> out of 5 stars"><% for (var s=0;s<r.rating;s++) { %>★<% } %></p><blockquote>“<%= r.content %>”</blockquote><% if (r.project_tag) { %><span class="tag mt-4"><%= r.project_tag %></span><% } %></article><% }) %></div><% }) %></div></div><% } %>
+      </div>
+    </section>
+    <% } %>
+
+    <!-- ================================ CONTACT ============================= -->
+    <% if (visibleSections.contact) { %>
+    <section id="contact" class="border-t bg-muted/40 py-24 sm:py-32" aria-labelledby="contact-title" data-anim="fade">
+      <div class="container grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        <div data-anim="left">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title" class="mt-4 text-section" data-text-reveal>Let's build something great</h2>
+          <p class="mt-6 max-w-prose text-lead text-muted-foreground">Have a project in mind or just want to say hello? Send me a message and I will reply as soon as I can.</p>
+          <% if (profile.email) { %>
+          <a class="mt-8 inline-flex items-center gap-2 border-b-2 border-foreground pb-1 text-xl font-semibold tracking-tight transition-opacity hover:opacity-70 sm:text-2xl" href="mailto:<%= profile.email %>"><%- icon('mail', 'h-5 w-5') %><%= profile.email %></a>
+          <% } %>
+        </div>
+
+        <div data-anim="right">
+          <form class="card field-pub grid gap-1 p-6 sm:p-8" id="contact-form" action="/contact" method="post" novalidate>
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <input class="absolute -left-[9999px] h-px w-px opacity-0" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" maxlength="80" required autocomplete="name"><p class="err" data-err="name"></p></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" name="email" maxlength="160" required autocomplete="email"><p class="err" data-err="email"></p></div>
+            <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" maxlength="3000" required rows="5"></textarea><p class="err" data-err="message"></p></div>
+            <button class="btn btn-primary btn-lg btn-pill mt-2" type="submit">Send message <%- icon('arrow-right', 'arrow h-4 w-4') %></button>
+            <p class="form-status mt-3 min-h-[1.25rem] text-sm font-medium" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <% } %>
+  </main>
+
+  <footer class="border-t py-8 text-sm text-muted-foreground" data-anim="fade">
+    <div class="container flex flex-col items-center justify-between gap-3 sm:flex-row">
+      <p>&copy; <%= new Date().getFullYear() %> <%= profile.name %>. All rights reserved.</p>
+      <div class="flex flex-wrap items-center gap-4"><% if (visibleSections.about) socials.forEach(function (s) { %><a href="<%= s.url %>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 transition-colors hover:text-foreground"><%= s.name %> <%- icon('arrow-up-right', 'h-3.5 w-3.5') %></a><% }) %><a href="#top" class="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">Back to top <%- icon('chevron-up', 'h-4 w-4') %></a></div>
+    </div>
+  </footer>
+
+  <!-- project details dialog -->
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Project details" aria-hidden="true" inert>
+    <div class="relative w-full max-w-2xl">
+      <button type="button" class="modal-close btn btn-ghost btn-pill icon absolute right-3 top-3 z-10 h-9 w-9 rounded-full" aria-label="Close dialog"><%- icon('x', 'h-4 w-4') %></button>
+      <div class="modal-card"><div class="modal-content"></div></div>
+    </div>
+  </div>
+
+  <script src="/static/js/site.js"></script>
+</body>
+</html>

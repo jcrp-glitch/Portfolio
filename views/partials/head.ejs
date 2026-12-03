@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="view-transition" content="same-origin">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" type="image/png" href="/static/images/john-clarence-logo-transparent.png">
+  <% if (typeof robots !== 'undefined' && robots) { %><meta name="robots" content="<%= robots %>"><% } %>
+  <title><%= title %></title>
+  <% if (typeof desc !== 'undefined' && desc) { %><meta name="description" content="<%= desc %>"><% } %>
+  <script src="/static/js/theme.js"></script>
+  <script src="/static/js/page-transitions.js"></script>
+  <script src="/static/js/intro-loader.js"></script>
+  <link rel="preload" href="/static/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/league-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/lora-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>

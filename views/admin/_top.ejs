@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | Admin</title><meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/css/app.css"><script src="/js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="admin">
+  <aside class="side" id="side" aria-label="Admin">
+    <div class="brand"><i></i>Studio admin</div>
+    <% const link = (href, label, key, n) => `<a href="${href}"${page === key ? ' aria-current="page"' : ''}><span>${label}</span>${n !== undefined ? `<span class="count">${n}</span>` : ''}</a>`; %>
+    <div><h4>Overview</h4><nav>
+      <%- link('/admin', 'Dashboard', 'dashboard') %>
+      <%- link('/admin/messages', 'Messages', 'messages') %>
+      <%- link('/admin/sections', 'Section visibility', 'sections') %>
+    </nav></div>
+    <div><h4>Content</h4><nav>
+      <%- link('/admin/profile', 'Profile and photo', 'profile') %>
+      <% Object.keys(resources).forEach((k) => { %><%- link('/admin/content/' + k, resources[k].label, k) %><% }) %>
+    </nav></div>
+    <div><h4>Security</h4><nav>
+      <%- link('/admin/security', 'Password, 2FA, codes', 'security') %>
+      <%- link('/admin/sessions', 'Sessions and log', 'sessions') %>
+    </nav></div>
+    <div style="margin-top:auto;display:grid;gap:.5rem">
+      <a class="btn btn-sm" href="/" target="_blank" rel="noopener">View site ↗</a>
+      <button class="btn btn-sm" type="button" data-theme-toggle>Toggle theme</button>
+      <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrfToken() %>"><button class="btn btn-sm" style="width:100%" type="submit">Sign out</button></form>
+    </div>
+  </aside>
+  <div>
+    <div class="topbar"><strong>Studio admin</strong><button class="icon-btn" type="button" data-side-toggle aria-controls="side" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
+    <main class="main" id="main">
+      <% if (flash) { %><div class="notice flash" role="status"><%= flash %></div><% } %>

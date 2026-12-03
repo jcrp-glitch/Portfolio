@@ -1,0 +1,59 @@
+<%# Renders form inputs from a field definition list. EJS output tags escape every value (XSS-safe). %>
+<% fields.forEach(function (f) {
+     var v = values[f.name];
+     var arrayValues = Array.isArray(v) ? v.slice() : [];
+     if (Array.isArray(v)) v = v.join(', ');
+     if (v === undefined || v === null) v = '';
+     var checked = (v === true || v === 1 || v === '1' || v === 'on' || v === 'true');
+%>
+  <div class="field <%= errors[f.name] ? 'has-err' : '' %>">
+    <% if (f.type === 'checkbox') { %>
+      <label class="check"><input type="checkbox" name="<%= f.name %>" <%= checked ? 'checked' : '' %>> <span><%= f.label %></span></label>
+    <% } else if (f.type === 'cover_template') { %>
+      <fieldset class="cover-template-fieldset">
+        <legend><%= f.label %></legend>
+        <p class="mb-3 text-sm text-muted-foreground">The layout adapts to the images you add. Every image remains available in the project gallery.</p>
+        <div class="cover-template-picker">
+          <% (f.options || []).forEach(function (option) { var selected = (v || f.default) === option.value; %>
+            <label class="cover-template-option<%= selected ? ' is-selected' : '' %>">
+              <input type="radio" name="<%= f.name %>" value="<%= option.value %>" <%= selected ? 'checked' : '' %>>
+              <span class="template-preview template-preview--<%= option.value %>" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="template-option-copy"><strong><%= option.label %></strong><small><%= option.hint %></small></span>
+            </label>
+          <% }) %>
+        </div>
+      </fieldset>
+    <% } else if (f.type === 'image') { %>
+      <label for="f-<%= f.name %>"><%= f.label %></label>
+      <input type="hidden" name="<%= f.name %>" value="<%= v %>">
+      <div class="image-drop <%= errors[f.name] ? 'has-err' : '' %>" data-drop-zone>
+        <% if (v) { %><img class="mb-3 max-h-48 rounded-lg border object-contain" src="<%= v %>" alt="Current image" data-upload-preview><% } else { %><img class="mb-3 hidden max-h-48 rounded-lg border object-contain" alt="Selected image preview" data-upload-preview><% } %>
+        <p class="text-sm text-muted-foreground">Drop an image here or <label class="cursor-pointer underline" for="f-<%= f.name %>-upload">browse</label>. JPEG, PNG or WebP, max 5 MB.</p>
+        <input class="sr-only" id="f-<%= f.name %>-upload" type="file" name="<%= f.name %>_upload" accept="image/jpeg,image/png,image/webp" data-drop-input>
+        <input class="input mt-3" type="url" value="<%= v %>" placeholder="Or paste an existing image URL" data-image-url-input data-image-target="<%= f.name %>">
+      </div>
+    <% } else if (f.type === 'gallery') { %>
+      <label for="f-<%= f.name %>"><%= f.label %></label>
+      <input class="input mb-3" id="f-<%= f.name %>" type="text" name="<%= f.name %>" value="<%= v %>" placeholder="Existing image URLs (comma separated)" data-gallery-values>
+      <div class="image-drop" data-gallery-zone>
+        <div class="mb-3 flex flex-wrap gap-2" data-gallery-preview data-gallery-existing>
+          <% arrayValues.forEach(function (src) { %><img class="h-20 w-28 rounded-md border object-cover" src="<%= src %>" alt="Existing project image"><% }) %>
+        </div>
+        <div class="mb-3 flex flex-wrap gap-2" data-gallery-new-preview></div>
+        <p class="text-sm text-muted-foreground">Select several images at once, or add more in another selection. New uploads are added after the existing images. JPEG, PNG or WebP, max 5 MB each.</p>
+        <input class="mt-2 block w-full text-sm" type="file" name="gallery_upload" accept="image/jpeg,image/png,image/webp" multiple data-gallery-input>
+        <p class="mt-2 text-xs text-muted-foreground" data-gallery-status aria-live="polite"></p>
+      </div>
+    <% } else { %>
+      <label for="f-<%= f.name %>"><%= f.label %></label>
+      <% if (f.type === 'textarea') { %>
+        <textarea id="f-<%= f.name %>" name="<%= f.name %>" rows="<%= f.rows || 5 %>" maxlength="<%= f.max || 5000 %>"><%= v %></textarea>
+      <% } else if (f.type === 'number') { %>
+        <input id="f-<%= f.name %>" type="number" name="<%= f.name %>" min="<%= f.min ?? 0 %>" max="<%= f.max ?? 100 %>" value="<%= v === '' ? 80 : v %>">
+      <% } else { %>
+        <input id="f-<%= f.name %>" type="<%= f.type === 'url' || f.type === 'email' ? f.type : 'text' %>" name="<%= f.name %>" value="<%= v %>" maxlength="<%= f.max || 500 %>" <%= f.required ? 'required' : '' %>>
+      <% } %>
+    <% } %>
+    <% if (errors[f.name]) { %><div class="err"><%= errors[f.name] %></div><% } %>
+  </div>
+<% }) %>

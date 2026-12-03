@@ -1,0 +1,15 @@
+<%- include('_top', { title: 'Sessions' }) %>
+<div class="page-head"><h1>Sessions and security log</h1>
+  <form method="post" action="/admin/sessions/revoke-others" data-confirm="Sign out every other device?"><input type="hidden" name="_csrf" value="<%= csrfToken() %>"><button class="btn btn-sm" type="submit">Sign out other devices</button></form></div>
+<div class="stack">
+<section class="card panel"><div class="panel-pad"><h2 class="h3">Active sessions</h2></div>
+  <table class="table"><thead><tr><th>Device</th><th>Browser</th><th class="hide-sm">IP</th><th>Last seen</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
+  <% sessions.forEach((s) => { const current = h.sha256 && s.token_hash === currentHash; %>
+    <tr><td><%= s.device %><%= current ? ' (this device)' : '' %></td><td><%= s.browser %></td><td class="hide-sm"><%= s.ip %></td><td><%= h.dateTime(s.last_seen_at) %></td>
+      <td><% if (!current) { %><form method="post" action="/admin/sessions/<%= s.id %>/revoke" style="display:flex;justify-content:flex-end"><input type="hidden" name="_csrf" value="<%= csrfToken() %>"><button class="btn btn-sm" type="submit">Sign out</button></form><% } %></td></tr>
+  <% }) %></tbody></table></section>
+<section class="card panel"><div class="panel-pad"><h2 class="h3">Security log</h2></div>
+  <table class="table"><thead><tr><th>Event</th><th>Device</th><th class="hide-sm">IP</th><th>When</th></tr></thead><tbody>
+  <% events.forEach((e) => { %><tr><td><%= e.event.replace(/_/g, ' ') %></td><td><%= e.device %> · <%= e.browser %></td><td class="hide-sm"><%= e.ip %></td><td><%= h.dateTime(e.created_at) %></td></tr><% }) %></tbody></table></section>
+</div>
+<%- include('_bottom') %>

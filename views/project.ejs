@@ -1,0 +1,38 @@
+<%- include('partials/head', { title: `${item.title} | ${profile.name}`, description: item.summary, canonical }) %>
+<body id="top">
+<div class="ambient" aria-hidden="true"></div>
+<div class="curtain" data-curtain aria-hidden="true"></div>
+<div class="cursor" data-cursor aria-hidden="true"></div>
+<%- include('partials/nav', { profile, nav }) %>
+<main id="main" class="section" style="padding-top:9rem">
+  <div class="wrap">
+    <a class="link-arrow reveal" href="/#projects">← All projects</a>
+    <div class="section-head" style="margin-top:2rem">
+      <span class="eyebrow reveal"><%= item.category %></span>
+      <h1 class="display" style="font-size:clamp(2.4rem,6vw,4.6rem)" data-split="words"><%= item.title %></h1>
+      <p class="lead reveal"><%= item.summary %></p>
+      <div class="cta-row reveal" style="margin-top:.5rem">
+        <% if (h.safeUrl(item.live_url)) { %><a class="btn btn-primary" href="<%= item.live_url %>" target="_blank" rel="noopener noreferrer">Visit live site<span class="sr-only"> (opens in a new tab)</span> ↗</a><% } %>
+        <% if (h.safeUrl(item.repo_url)) { %><a class="btn" href="<%= item.repo_url %>" target="_blank" rel="noopener noreferrer">Source code<span class="sr-only"> (opens in a new tab)</span> ↗</a><% } %>
+      </div>
+    </div>
+    <div class="case">
+      <div class="case-body">
+        <% (item.description || '').split(/\n+/).filter(Boolean).forEach((p) => { %><p class="reveal"><%= p %></p><% }) %>
+      </div>
+      <aside class="card panel-pad reveal" style="align-self:start" aria-label="Project details">
+        <p class="faint" style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem">Technologies</p>
+        <div class="tags"><% item.tech.forEach((t) => { %><span class="tag"><%= t %></span><% }) %></div>
+      </aside>
+    </div>
+    <% if (item.gallery.length) { %>
+    <div class="gallery" data-gallery>
+      <% item.gallery.forEach((src, i) => { %>
+      <button type="button" class="reveal" data-full="<%= src %>" aria-label="Open image <%= i + 1 %> of <%= item.gallery.length %>"><img src="<%= src %>" alt="<%= item.title %>, image <%= i + 1 %>" loading="lazy" decoding="async" data-progressive></button>
+      <% }) %>
+    </div>
+    <% } %>
+    <% if (nextItem) { %><a class="card big-cta spot reveal" style="margin-top:4rem" href="/projects/<%= nextItem.slug %>"><span class="eyebrow">Next project</span><span class="h2"><%= nextItem.title %></span></a><% } %>
+  </div>
+</main>
+<%- include('partials/foot') %>

@@ -1,0 +1,38 @@
+<%- include('../partials/admin-head') %>
+<header class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="eyebrow">Content</p>
+    <h1 class="mt-3"><%= resource.plural %></h1>
+    <p class="mt-2 text-sm text-muted-foreground">Use the arrows to change the order shown on the public site.</p>
+  </div>
+  <a class="btn btn-primary" href="/admin/<%= key %>/new"><%- icon('plus', 'h-4 w-4') %>New <%= resource.label.toLowerCase() %></a>
+</header>
+
+<div class="panel flush">
+  <% if (key === 'reviews') { %><div class="border-b p-4"><label class="sr-only" for="review-search">Search reviews</label><input id="review-search" class="input" type="search" placeholder="Search by client, company, or review…" data-review-search><p class="mt-2 text-xs text-muted-foreground" data-review-count aria-live="polite"><%= items.length %> reviews</p></div><% } %>
+  <% if (!items.length) { %><p class="p-8 text-center text-sm text-muted-foreground">Nothing here yet.</p><% } %>
+  <% items.forEach(function (it, i) { %>
+    <div class="item" <%= key === 'reviews' ? 'data-review-item data-search="' + [it.client_name,it.company,it.position,it.content,it.project_tag].join(' ') + '"' : '' %>>
+      <div class="grow">
+        <p class="font-medium"><%= it[resource.titleField] %></p>
+        <p class="text-sm text-muted-foreground"><%= it[resource.subtitleField] %><% if (key === 'reviews') { %> · <%= it.visible ? 'Visible' : 'Hidden' %><%= it.featured ? ' · Featured' : '' %> · <%= it.rating %>/5<% } %></p>
+      </div>
+      <div class="actions">
+        <form method="post" action="/admin/<%= key %>/<%= it.id %>/move">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="dir" value="up">
+          <button class="btn btn-sm icon" type="submit" aria-label="Move up" <%= i === 0 ? 'disabled' : '' %>><%- icon('chevron-up', 'h-4 w-4') %></button>
+        </form>
+        <form method="post" action="/admin/<%= key %>/<%= it.id %>/move">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="dir" value="down">
+          <button class="btn btn-sm icon" type="submit" aria-label="Move down" <%= i === items.length - 1 ? 'disabled' : '' %>><%- icon('chevron-down', 'h-4 w-4') %></button>
+        </form>
+        <a class="btn btn-sm" href="/admin/<%= key %>/<%= it.id %>/edit"><%- icon('pencil', 'h-3.5 w-3.5') %>Edit</a>
+        <form method="post" action="/admin/<%= key %>/<%= it.id %>/delete" data-confirm="Delete this <%= resource.label.toLowerCase() %>? This cannot be undone.">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn btn-sm danger" type="submit"><%- icon('trash', 'h-3.5 w-3.5') %>Delete</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+</div>
+<%- include('../partials/admin-foot') %>
