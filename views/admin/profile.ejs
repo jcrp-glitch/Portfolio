@@ -8,10 +8,10 @@
 <section class="panel" aria-labelledby="photo-title">
   <h2 id="photo-title">Profile photo</h2>
   <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
-    <div class="relative h-44 w-36 shrink-0 overflow-hidden rounded-t-full rounded-b-2xl border bg-muted">
+    <a id="photo-preview-link" class="portrait-preview-link relative h-44 w-36 shrink-0 overflow-hidden rounded-t-full rounded-b-2xl border bg-muted" href="<%= photoVersion ? '/photo?v=' + photoVersion : '#' %>" target="_blank" rel="noopener noreferrer" aria-label="Open profile photo preview" data-photo-preview-link>
       <img id="photo-preview" class="portrait-img <%= photoVersion ? '' : 'hidden' %>" alt="Current profile photo" <% if (photoVersion) { %>src="/photo?v=<%= photoVersion %>"<% } %>>
       <div id="photo-empty" class="grid h-full place-items-center text-muted-foreground <%= photoVersion ? 'hidden' : '' %>"><%- icon('image', 'h-9 w-9') %></div>
-    </div>
+    </a>
     <div class="min-w-0 flex-1">
       <p class="max-w-prose text-sm text-muted-foreground">JPEG, PNG or WebP. Drop an image here or browse. Large images are resized automatically before upload.</p>
       <form class="image-drop mt-4 flex flex-wrap items-center gap-3" action="/admin/profile/photo" method="post" enctype="multipart/form-data" data-photo-form data-photo-drop>

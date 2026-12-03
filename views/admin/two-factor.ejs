@@ -7,7 +7,7 @@
   <p class="muted">Use the 6-digit code from your authenticator app, or one of your recovery codes.</p>
   <% if (error) { %><div class="notice" role="alert"><%= error %></div><% } %>
   <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
-  <div class="field"><label for="code">Code</label><input class="input" id="code" name="code" inputmode="text" autocomplete="one-time-code" required autofocus maxlength="32"></div>
+  <div class="field"><label for="code">Code</label><input class="input" id="code" type="password" name="code" inputmode="text" autocomplete="one-time-code" required autofocus maxlength="32"></div>
   <button class="btn btn-primary" type="submit">Verify</button>
   <a class="link-arrow" href="/admin/login">Start over</a>
-</form></main></body></html>
+</form></main><script src="/static/js/admin.js" defer></script></body></html>

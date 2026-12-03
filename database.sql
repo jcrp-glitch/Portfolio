@@ -251,4 +251,11 @@ SET @seed_socials := (SELECT COUNT(*) = 0 FROM socials);
 INSERT INTO socials (name, url, icon, sort_order) SELECT 'GitHub','https://github.com','github',1 FROM DUAL WHERE @seed_socials;
 INSERT INTO socials (name, url, icon, sort_order) SELECT 'LinkedIn','https://www.linkedin.com','linkedin',2 FROM DUAL WHERE @seed_socials;
 
--- Reviews are deliberately omitted: only publish real client feedback.
+-- Editable review starters are saved as hidden drafts until replaced with real client feedback.
+SET @seed_reviews := (SELECT COUNT(*) = 0 FROM reviews);
+INSERT INTO reviews (client_name, company, position, rating, content, project_tag, featured, visible, sort_order)
+SELECT 'Sample review 1 — replace me', 'Add client company', 'Add client position', 5, 'DRAFT ONLY: Replace with the client’s exact feedback and get permission before publishing.', 'Web development', 0, 0, 1 FROM DUAL WHERE @seed_reviews;
+INSERT INTO reviews (client_name, company, position, rating, content, project_tag, featured, visible, sort_order)
+SELECT 'Sample review 2 — replace me', 'Add client company', 'Add client position', 5, 'DRAFT ONLY: Add a real client comment about the project, then confirm you may share it publicly.', 'UI / UX', 0, 0, 2 FROM DUAL WHERE @seed_reviews;
+INSERT INTO reviews (client_name, company, position, rating, content, project_tag, featured, visible, sort_order)
+SELECT 'Sample review 3 — replace me', 'Add client company', 'Add client position', 5, 'DRAFT ONLY: Replace this starter text with approved feedback before making the review visible.', 'Consulting', 0, 0, 3 FROM DUAL WHERE @seed_reviews;

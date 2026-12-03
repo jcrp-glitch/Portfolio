@@ -289,12 +289,24 @@
     <section id="education" class="border-y bg-muted/30 py-24 sm:py-32" aria-labelledby="education-title" data-anim="fade">
       <div class="container">
         <div data-anim="up"><p class="eyebrow">Learning</p><h2 id="education-title" class="mt-4 text-section" data-text-reveal>Education</h2></div>
-        <div class="mt-10 grid gap-5 md:grid-cols-2" data-stagger="100">
-          <% education.forEach(function (e) { %><article class="card depth-card overflow-hidden" data-anim="up">
-            <% if (e.image_url) { %><img class="max-h-64 w-full object-cover" src="<%= e.image_url %>" alt="" loading="lazy"><% } %>
-            <div class="p-6"><p class="font-mono text-xs uppercase tracking-widest text-muted-foreground"><%= e.start_date %><%= e.end_date ? ' - ' + e.end_date : '' %></p><h3 class="mt-2"><%= e.degree %></h3><p class="mt-1 text-muted-foreground"><%= e.institution %><%= e.field ? ' | ' + e.field : '' %></p><% if (e.description) { %><p class="mt-4 whitespace-pre-line text-sm text-muted-foreground"><%= e.description %></p><% } %></div>
-          </article><% }) %>
+        <% if (education.length) { var eduWidth = education.length * 360; var eduPath = ''; education.forEach(function (_e, i) { var x = 24 + i * 360; if (i === 0) eduPath = 'M ' + x + ' 64'; if (i < education.length - 1) { var nx = x + 360; eduPath += ' C ' + (x + 110) + ' 4 ' + (nx - 110) + ' 124 ' + nx + ' 64'; } }); if (education.length === 1) eduPath += ' C 32 64 38 64 44 64'; %>
+        <div class="education-scroll mt-12" tabindex="0" role="region" aria-label="Scrollable education timeline" data-education-scroll>
+          <ol class="education-track" style="--edu-count:<%= education.length %>;width:<%= eduWidth %>px">
+            <svg class="education-curve" viewBox="0 0 <%= eduWidth %> 128" width="<%= eduWidth %>" height="128" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path class="education-curve-track" d="<%= eduPath %>" pathLength="1000"></path>
+              <path class="education-curve-progress" d="<%= eduPath %>" pathLength="1000"></path>
+            </svg>
+            <% education.forEach(function (e) { %><li class="education-stop" data-anim="up">
+              <span class="education-dot" aria-hidden="true"></span>
+              <span class="education-stem" aria-hidden="true"></span>
+              <article class="card depth-card education-card overflow-hidden">
+                <% if (e.image_url) { %><img class="education-image" src="<%= e.image_url %>" alt="" loading="lazy" decoding="async"><% } %>
+                <div class="p-5"><p class="font-mono text-xs uppercase tracking-widest text-muted-foreground"><%= e.start_date %><%= e.end_date ? ' - ' + e.end_date : '' %></p><h3 class="mt-2 text-title"><%= e.degree %></h3><p class="mt-1 text-sm text-muted-foreground"><%= e.institution %><%= e.field ? ' | ' + e.field : '' %></p><% if (e.description) { %><p class="mt-4 whitespace-pre-line text-sm text-muted-foreground"><%= e.description %></p><% } %></div>
+              </article>
+            </li><% }) %>
+          </ol>
         </div>
+        <% } %>
         <% if (!education.length) { %><p class="mt-8 text-muted-foreground">Education details will appear here.</p><% } %>
       </div>
     </section>
@@ -361,10 +373,11 @@
     </section>
     <% } %>
 
-    <% if (visibleSections.reviews && reviews.length) { %>
+    <% if (visibleSections.reviews) { %>
     <section id="reviews" class="border-y bg-muted/30 py-24 sm:py-32" aria-labelledby="reviews-title" data-anim="fade">
       <div class="container">
-        <div class="mx-auto max-w-2xl text-center"><p class="eyebrow">Kind words</p><h2 id="reviews-title" class="mt-4 text-section" data-text-reveal>Client reviews</h2><p class="mt-4 text-lead text-muted-foreground">A few thoughts from people I’ve had the pleasure of working with.</p></div>
+        <div class="mx-auto max-w-2xl text-center"><p class="eyebrow">Kind words</p><h2 id="reviews-title" class="mt-4 text-section" data-text-reveal>Client reviews</h2><p class="mt-4 text-lead text-muted-foreground"><%= reviews.length ? 'A few thoughts from people I’ve had the pleasure of working with.' : 'Client feedback will appear here as it becomes available.' %></p></div>
+        <% if (!reviews.length) { %><p class="mx-auto mt-10 max-w-xl rounded-2xl border border-dashed bg-background/60 px-6 py-8 text-center text-sm text-muted-foreground">Reviews are being collected. Please check back soon.</p><% } %>
         <% var featuredReviews = reviews.filter(function (r) { return Boolean(r.featured); }); %>
         <% if (featuredReviews.length) { %><div class="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-2" data-stagger="100"><% featuredReviews.forEach(function (r) { %><article class="review-card review-featured" data-anim="up"><div class="review-person"><% if (r.photo_url) { %><img class="review-avatar" src="<%= r.photo_url %>" alt="" loading="lazy" width="48" height="48"><% } else { %><span class="review-avatar review-initials" aria-hidden="true"><%= r.client_name.split(/\s+/).slice(0,2).map(function (x) { return x[0]; }).join('') %></span><% } %><div><h3><%= r.client_name %></h3><p><%= [r.position, r.company].filter(Boolean).join(' · ') %></p></div><% if (r.logo_url) { %><img class="review-logo" src="<%= r.logo_url %>" alt="<%= r.company %> logo" loading="lazy"><% } %></div><p class="review-stars" aria-label="<%= r.rating %> out of 5 stars"><% for (var s=0;s<r.rating;s++) { %>★<% } %></p><blockquote>“<%= r.content %>”</blockquote><% if (r.project_tag) { %><span class="tag mt-4"><%= r.project_tag %></span><% } %></article><% }) %></div><% } %>
         <% var marqueeReviews = reviews.filter(function (r) { return !r.featured; }); if (marqueeReviews.length) { %>

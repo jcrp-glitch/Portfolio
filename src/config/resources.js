@@ -107,7 +107,7 @@ const resources = {
       { name: 'position', label: 'Position', type: 'text', max: 120 },
       { name: 'photo_url', label: 'Client photo', type: 'image' },
       { name: 'logo_url', label: 'Company logo', type: 'image' },
-      { name: 'rating', label: 'Star rating (1-5)', type: 'number', min: 1, max: 5, required: true },
+      { name: 'rating', label: 'Client rating', type: 'rating', min: 1, max: 5, required: true },
       { name: 'content', label: 'Review', type: 'textarea', required: true, max: 2000, rows: 5 },
       { name: 'project_tag', label: 'Project category', type: 'text', max: 80 },
       { name: 'featured', label: 'Featured review', type: 'checkbox' },

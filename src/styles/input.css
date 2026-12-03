@@ -222,6 +222,21 @@
     padding: calc(var(--space-1) * 1.5) var(--space-2);
     @apply focus:border-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20;
   }
+  .input-visibility-control { position: relative; display: block; width: 100%; }
+  .input-visibility-control > input { padding-right: 3.25rem !important; }
+  .input-visibility-toggle { position: absolute; top: 50%; right: .4rem; display: grid; width: 2.35rem; height: 2.35rem; place-items: center; transform: translateY(-50%); border: 0; border-radius: .55rem; background: transparent; color: hsl(var(--muted-foreground)); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+  .input-visibility-toggle:hover { background: hsl(var(--accent)); color: hsl(var(--foreground)); }
+  .input-visibility-toggle:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 1px; }
+  .inline-pw .input-visibility-control { flex: 0 1 11rem; width: 11rem; }
+  .inline-pw .input-visibility-control > input { width: 100%; padding-right: 2.7rem !important; }
+  .rating-input { display: flex; align-items: center; gap: .2rem; }
+  .rating-choice { position: relative; display: grid; width: 2.65rem; height: 2.65rem; place-items: center; margin: 0 !important; cursor: pointer; }
+  .rating-choice input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .rating-choice > span[aria-hidden] { color: hsl(var(--muted-foreground) / .45); font-size: 2rem; line-height: 1; transition: color 140ms ease, transform 140ms ease; }
+  .rating-choice:has(input:checked) > span[aria-hidden], .rating-choice:hover > span[aria-hidden] { color: hsl(var(--foreground)); }
+  .rating-choice:has(input:focus-visible) { outline: 2px solid hsl(var(--ring)); outline-offset: 1px; border-radius: .4rem; }
+  .rating-choice:hover > span[aria-hidden] { transform: scale(1.12); }
+  .rating-input-help { margin-top: .35rem; color: hsl(var(--muted-foreground)); font-size: .75rem; }
   .field textarea { @apply min-h-[7rem] resize-y; }
   .field label.check { @apply flex cursor-pointer items-center gap-3 font-normal; }
   .field input[type='checkbox'] { @apply h-4 w-4 shrink-0 cursor-pointer rounded border-input accent-foreground; }
@@ -391,6 +406,21 @@
   .t-dot { @apply absolute -left-8 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-foreground bg-background transition duration-500; }
   .is-in > .t-dot, .t-item.is-in .t-dot { @apply bg-foreground; box-shadow: 0 0 0 6px hsl(var(--foreground) / 0.1); }
 
+  /* Horizontal education timeline, with the same reveal and marker language as experience. */
+  .education-scroll { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-color: hsl(var(--foreground) / .28) transparent; scrollbar-width: thin; padding: .25rem .5rem 1.25rem; }
+  .education-scroll:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; border-radius: .75rem; }
+  .education-track { position: relative; display: flex; gap: 2.5rem; min-height: 27rem; margin: 0; padding: 0 0 1rem; list-style: none; }
+  .education-curve { position: absolute; z-index: 0; top: 0; left: 0; overflow: visible; pointer-events: none; }
+  .education-curve-track, .education-curve-progress { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .education-curve-track { stroke: hsl(var(--border)); stroke-width: 2; }
+  .education-curve-progress { stroke: hsl(var(--foreground)); stroke-width: 2.5; stroke-dasharray: 1000; stroke-dashoffset: calc(1000 * (1 - var(--edu-progress, 0))); transition: stroke-dashoffset 180ms linear; }
+  .education-stop { position: relative; z-index: 1; flex: 0 0 20rem; min-width: 0; padding-top: 6.25rem; scroll-snap-align: start; }
+  .education-dot { position: absolute; top: 3.55rem; left: 1rem; width: .9rem; height: .9rem; border: 2px solid hsl(var(--foreground)); border-radius: 999px; background: hsl(var(--background)); box-shadow: 0 0 0 5px hsl(var(--background) / .82); transition: background-color 300ms ease, box-shadow 300ms ease, transform 300ms ease; }
+  .education-stop.is-in .education-dot { background: hsl(var(--foreground)); box-shadow: 0 0 0 7px hsl(var(--foreground) / .1); transform: scale(1.05); }
+  .education-stem { position: absolute; top: 4.45rem; left: 1.4rem; height: 1.8rem; width: 1px; background: hsl(var(--border)); }
+  .education-card { min-height: 17rem; scroll-snap-align: start; }
+  .education-image { display: block; width: 100%; height: 9rem; object-fit: cover; background: hsl(var(--muted)); }
+
   /* marquee edge fade */
   .marquee-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
   .marquee:hover .marquee-track { animation-play-state: paused; }
@@ -404,6 +434,11 @@
   }
 
   .portrait-img { @apply h-full w-full object-cover; }
+  .portrait-preview-link { display: block; cursor: zoom-in; }
+  .portrait-preview-link:focus-visible, .image-preview-link:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+  .image-preview-link { display: inline-block; cursor: zoom-in; }
+  .image-preview-link img { transition: transform 180ms ease, border-color 180ms ease; }
+  .image-preview-link:hover img { transform: scale(1.025); border-color: hsl(var(--foreground) / .5); }
   .image-drop { @apply rounded-xl border border-dashed p-4 transition-colors; }
   .image-drop.is-dragover { @apply border-foreground bg-muted; }
   .public-page {
@@ -497,8 +532,10 @@
   .js .admin-scroll-reveal { opacity: 1 !important; transform: none !important; }
   .marquee-track { animation: none !important; }
   .gallery-track { scroll-behavior: auto; }
+  .education-scroll { scroll-behavior: auto; }
   .gallery-slide, .cover-tile img { transition: none !important; }
   .certificate-deck-card, .certificate-details-content, .certificate-choice, .certificate-choice-indicator { transition: none !important; }
+  .education-curve-progress { stroke-dashoffset: 0 !important; transition: none !important; }
   .nav-drawer, .nav-scrim, .nav-drawer-link { transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
 }
 

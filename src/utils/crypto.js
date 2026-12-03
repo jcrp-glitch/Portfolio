@@ -27,16 +27,19 @@ function decrypt(payload) {
 
 /** Backup codes look like A1B2-C3D4-E5F6 (48 bits of randomness each). */
 function generateBackupCodes(count = 10) {
-  return Array.from({ length: count }, () => {
-    const hex = crypto.randomBytes(6).toString('hex').toUpperCase();
-    return `${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
-  });
+  const codes = new Set();
+  while (codes.size < count) codes.add(String(crypto.randomInt(0, 1_000_000)).padStart(6, '0'));
+  return [...codes];
 }
 
 /** Normalise user input (case, dashes, spaces). Returns null if it is not a valid code shape. */
 function normaliseBackupCode(input) {
-  const clean = String(input || '').replace(/[\s-]/g, '').toUpperCase();
-  return /^[0-9A-F]{12}$/.test(clean) ? clean : null;
+  const raw = String(input || '').trim();
+  if (/^\d{6}$/.test(raw)) return raw;
+  // Continue accepting already-issued grouped 12-hex codes. Their hashes are
+  // stored, so preserving this normalisation keeps existing recovery codes valid.
+  const legacy = raw.replace(/[\s-]/g, '').toUpperCase();
+  return /^[0-9A-F]{12}$/.test(legacy) ? legacy : null;
 }
 
 /** HMAC-SHA256 with the server key. Codes are random, so a fast keyed hash is safe. */

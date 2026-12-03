@@ -122,6 +122,9 @@ exports.postVerify = asyncHandler(async (req, res) => {
       const step = totp.verify(decrypt(d.secret_enc), input);
       if (step !== null && (await admin.claimStep(d.id, step))) { ok = true; break; }
     }
+    // Both authenticator and recovery codes are six digits. Try the one-time
+    // recovery code only when no enrolled authenticator accepted this code.
+    if (!ok) ok = await admin.consumeBackupCode(p.adminId, hashBackupCode(input));
   } else if (normaliseBackupCode(input)) {
     ok = await admin.consumeBackupCode(p.adminId, hashBackupCode(input));
   }

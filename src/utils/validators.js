@@ -14,6 +14,7 @@ function chainFor(f) {
     case 'checkbox':
       return body(f.name).toBoolean();
     case 'number':
+    case 'rating':
       return body(f.name)
         .isInt({ min: f.min ?? 0, max: f.max ?? 100 })
         .withMessage(msg(`must be a whole number between ${f.min ?? 0} and ${f.max ?? 100}`))
@@ -81,7 +82,7 @@ function extractValues(req, fields) {
     if (f.type === 'checkbox') out[f.name] = v === true;
     else if (f.type === 'cover_template') out[f.name] = v || f.default || (f.options && f.options[0]?.value) || '';
     else if (f.type === 'tags' || f.type === 'gallery') out[f.name] = Array.isArray(v) ? v : [];
-    else if (f.type === 'number') out[f.name] = Number.isInteger(v) ? v : 0;
+    else if (f.type === 'number' || f.type === 'rating') out[f.name] = Number.isInteger(v) ? v : 0;
     else if (f.type === 'url') out[f.name] = v ? v : '';
     else out[f.name] = typeof v === 'string' ? v : '';
   }

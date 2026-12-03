@@ -36,7 +36,7 @@
 
 <section class="panel" aria-labelledby="bk-title">
   <h2 id="bk-title">Backup codes</h2>
-  <p class="text-sm text-muted-foreground"><strong class="text-foreground"><%= backupLeft %></strong> unused backup code<%= backupLeft === 1 ? '' : 's' %> left. Generating new codes makes all older codes stop working.</p>
+  <p class="text-sm text-muted-foreground"><strong class="text-foreground"><%= backupLeft %></strong> unused 6-digit backup code<%= backupLeft === 1 ? '' : 's' %> left. Generating new codes makes all older codes stop working.</p>
   <form class="form mt-5" method="post" action="/admin/security/backup-codes" data-confirm="Generate new backup codes? Your old codes will stop working.">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
     <div class="field"><label for="pw2">Your password</label><input id="pw2" type="password" name="password" required autocomplete="current-password"></div>

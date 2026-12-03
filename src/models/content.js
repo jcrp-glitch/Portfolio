@@ -167,7 +167,9 @@ async function getPublicData() {
     education: education.rows.length > 0,
     certificates: certificates.rows.length > 0,
     achievements: achievements.rows.length > 0,
-    reviews: reviews.rows.length > 0,
+    // Keep the enabled reviews section discoverable even before the owner has
+    // approved any public testimonials. The view shows an empty-state message.
+    reviews: true,
     contact: true,
   };
   const visibleSections = Object.fromEntries(siteSections.map(({ key }) => [key, Boolean(sectionSettings[key] && hasContent[key])]));

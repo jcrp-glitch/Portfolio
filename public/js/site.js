@@ -228,6 +228,16 @@
   const links = $$('[data-spy]');
   const sections = [...new Set(links.map((l) => l.getAttribute('href')))].map((h) => $(h)).filter(Boolean);
   const timeline = $('.timeline');
+  const educationScroll = $('[data-education-scroll]');
+  const updateEducationProgress = () => {
+    if (!educationScroll) return;
+    const max = educationScroll.scrollWidth - educationScroll.clientWidth;
+    const horizontal = max > 0 ? (educationScroll.scrollLeft + educationScroll.clientWidth * 0.65) / educationScroll.scrollWidth : 1;
+    const rect = educationScroll.getBoundingClientRect();
+    const vertical = clamp((innerHeight * 0.78 - rect.top) / (rect.height + innerHeight * 0.5), 0, 1);
+    educationScroll.style.setProperty('--edu-progress', String(clamp(Math.min(horizontal, vertical), 0, 1)));
+  };
+  if (educationScroll) educationScroll.addEventListener('scroll', updateEducationProgress, { passive: true });
   const motionSections = $$('#main > section:not(.hero)');
   motionSections.forEach((section) => {
     if (!section.querySelector('.section-trace')) {
@@ -260,6 +270,7 @@
       const r = timeline.getBoundingClientRect();
       timeline.style.setProperty('--tp', String(clamp((innerHeight * 0.65 - r.top) / r.height, 0, 1)));
     }
+    updateEducationProgress();
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();

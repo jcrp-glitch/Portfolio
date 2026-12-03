@@ -9,6 +9,12 @@
   <div class="field <%= errors[f.name] ? 'has-err' : '' %>">
     <% if (f.type === 'checkbox') { %>
       <label class="check"><input type="checkbox" name="<%= f.name %>" <%= checked ? 'checked' : '' %>> <span><%= f.label %></span></label>
+    <% } else if (f.type === 'rating') { %>
+      <label><%= f.label %></label>
+      <div class="rating-input" role="group" aria-label="Choose a rating from 1 to 5 stars">
+        <% for (var star = 1; star <= 5; star++) { %><label class="rating-choice"><input type="radio" name="<%= f.name %>" value="<%= star %>" <%= Number(v || 5) === star ? 'checked' : '' %> required><span aria-hidden="true">★</span><span class="sr-only"><%= star %> star<%= star === 1 ? '' : 's' %></span></label><% } %>
+      </div>
+      <p class="rating-input-help" aria-live="polite"><%= Number(v || 5) %> out of 5 stars</p>
     <% } else if (f.type === 'cover_template') { %>
       <fieldset class="cover-template-fieldset">
         <legend><%= f.label %></legend>
@@ -27,7 +33,9 @@
       <label for="f-<%= f.name %>"><%= f.label %></label>
       <input type="hidden" name="<%= f.name %>" value="<%= v %>">
       <div class="image-drop <%= errors[f.name] ? 'has-err' : '' %>" data-drop-zone>
-        <% if (v) { %><img class="mb-3 max-h-48 rounded-lg border object-contain" src="<%= v %>" alt="Current image" data-upload-preview><% } else { %><img class="mb-3 hidden max-h-48 rounded-lg border object-contain" alt="Selected image preview" data-upload-preview><% } %>
+        <a class="image-preview-link <%= v ? '' : 'hidden' %>" href="<%= v || '#' %>" target="_blank" rel="noopener noreferrer" aria-label="Open image preview in a new tab" data-upload-preview-link>
+          <img class="mb-3 max-h-48 rounded-lg border object-contain" src="<%= v %>" alt="<%= v ? 'Current image preview' : 'Selected image preview' %>" data-upload-preview>
+        </a>
         <p class="text-sm text-muted-foreground">Drop an image here or <label class="cursor-pointer underline" for="f-<%= f.name %>-upload">browse</label>. JPEG, PNG or WebP, max 5 MB.</p>
         <input class="sr-only" id="f-<%= f.name %>-upload" type="file" name="<%= f.name %>_upload" accept="image/jpeg,image/png,image/webp" data-drop-input>
         <input class="input mt-3" type="url" value="<%= v %>" placeholder="Or paste an existing image URL" data-image-url-input data-image-target="<%= f.name %>">
@@ -37,7 +45,7 @@
       <input class="input mb-3" id="f-<%= f.name %>" type="text" name="<%= f.name %>" value="<%= v %>" placeholder="Existing image URLs (comma separated)" data-gallery-values>
       <div class="image-drop" data-gallery-zone>
         <div class="mb-3 flex flex-wrap gap-2" data-gallery-preview data-gallery-existing>
-          <% arrayValues.forEach(function (src) { %><img class="h-20 w-28 rounded-md border object-cover" src="<%= src %>" alt="Existing project image"><% }) %>
+          <% arrayValues.forEach(function (src) { %><a class="image-preview-link" href="<%= src %>" target="_blank" rel="noopener noreferrer"><img class="h-20 w-28 rounded-md border object-cover" src="<%= src %>" alt="Open existing project image"></a><% }) %>
         </div>
         <div class="mb-3 flex flex-wrap gap-2" data-gallery-new-preview></div>
         <p class="text-sm text-muted-foreground">Select several images at once, or add more in another selection. New uploads are added after the existing images. JPEG, PNG or WebP, max 5 MB each.</p>

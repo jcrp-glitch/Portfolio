@@ -11,6 +11,7 @@
     "migrate": "node scripts/migrate.js",
     "cloudinary:migrate-project-images": "node scripts/migrate-project-images-cloudinary.js",
     "seed": "node scripts/seed.js",
+    "seed:review-drafts": "node scripts/seed-review-drafts.js",
     "build:css": "tailwindcss -i ./src/styles/input.css -o ./public/css/app.css --minify",
     "watch:css": "tailwindcss -i ./src/styles/input.css -o ./public/css/app.css --watch"
   },
@@ -41,5 +42,10 @@
   },
   "devDependencies": {
     "tailwindcss": "^3.4.17"
-  }
+  },
+  "directories": {
+    "doc": "docs"
+  },
+  "author": "",
+  "license": "ISC"
 }

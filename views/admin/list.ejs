@@ -15,7 +15,7 @@
     <div class="item" <%= key === 'reviews' ? 'data-review-item data-search="' + [it.client_name,it.company,it.position,it.content,it.project_tag].join(' ') + '"' : '' %>>
       <div class="grow">
         <p class="font-medium"><%= it[resource.titleField] %></p>
-        <p class="text-sm text-muted-foreground"><%= it[resource.subtitleField] %><% if (key === 'reviews') { %> · <%= it.visible ? 'Visible' : 'Hidden' %><%= it.featured ? ' · Featured' : '' %> · <%= it.rating %>/5<% } %></p>
+        <p class="text-sm text-muted-foreground"><%= it[resource.subtitleField] %><% if (key === 'reviews') { %> · <%= it.visible ? 'Visible' : 'Hidden draft' %><%= it.featured ? ' · Featured' : '' %> · <span aria-label="<%= it.rating %> out of 5 stars"><%= '★'.repeat(Number(it.rating)) %></span> (<%= it.rating %>/5)<% } %></p>
       </div>
       <div class="actions">
         <form method="post" action="/admin/<%= key %>/<%= it.id %>/move">

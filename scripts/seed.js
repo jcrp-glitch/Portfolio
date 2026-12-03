@@ -55,6 +55,20 @@ const count = async (t) => Number((await query(`SELECT COUNT(*) AS c FROM ${t}`)
     }
   }
 
+  if ((await count('reviews')) === 0) {
+    const drafts = [
+      ['Sample review 1 — replace me', 'Add client company', 'Add client position', 5, 'DRAFT ONLY: Replace with the client’s exact feedback and get permission before publishing.', 'Web development', 1],
+      ['Sample review 2 — replace me', 'Add client company', 'Add client position', 5, 'DRAFT ONLY: Add a real client comment about the project, then confirm you may share it publicly.', 'UI / UX', 2],
+      ['Sample review 3 — replace me', 'Add client company', 'Add client position', 5, 'DRAFT ONLY: Replace this starter text with approved feedback before making the review visible.', 'Consulting', 3],
+    ];
+    for (const [client, company, position, rating, body, tag, order] of drafts) {
+      await query(
+        'INSERT INTO reviews (client_name, company, position, rating, content, project_tag, featured, visible, sort_order) VALUES (?, ?, ?, ?, ?, ?, 0, 0, ?)',
+        [client, company, position, rating, body, tag, order]
+      );
+    }
+  }
+
   console.log('Seed complete.');
   await pool.end();
 })().catch((err) => {

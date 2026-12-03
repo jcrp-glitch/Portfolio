@@ -22,7 +22,7 @@
     </div>
     <form method="post" action="<%= action %>" autocomplete="off">
       <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-      <div class="field"><label for="c">6-digit code</label><input id="c" class="code-input" name="code" required autofocus inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="one-time-code"></div>
+      <div class="field"><label for="c">6-digit code</label><input id="c" type="password" class="code-input" name="code" required autofocus inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="one-time-code"></div>
       <button class="btn btn-primary block" type="submit"><%- icon('check', 'h-4 w-4') %>Confirm &amp; connect</button>
     </form>
   </div>
