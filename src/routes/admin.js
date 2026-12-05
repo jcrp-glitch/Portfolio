@@ -41,6 +41,7 @@ router.use(requireAuth);
 router.post('/logout', auth.logout);
 router.get('/', content.dashboard);
 router.post('/sections', content.saveSectionVisibility);
+router.post('/icon-wheel', content.saveIconWheelVisibility);
 
 router.get('/profile', content.getProfile);
 router.post('/profile', content.profileValidate, content.saveProfile);

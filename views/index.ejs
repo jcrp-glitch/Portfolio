@@ -55,6 +55,7 @@
 
   <% if (!visibleSections.hero) { %><span id="top" class="absolute top-0" aria-hidden="true"></span><% } %>
   <main id="main">
+    <% if (iconWheelEnabled !== false) { %><%- include('partials/icon-wheel', { activePage: 'top' }) %><% } %>
     <!-- ================================ HERO ================================ -->
     <% if (visibleSections.hero) { %>
     <section id="top" class="hero relative isolate flex min-h-[100svh] items-center overflow-hidden pb-24 pt-32 sm:pt-36" aria-labelledby="hero-title" data-anim="fade">
@@ -431,5 +432,6 @@
   </div>
 
   <script src="/static/js/site.js"></script>
+  <script src="/static/js/icon-wheel.js" defer></script>
 </body>
 </html>

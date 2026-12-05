@@ -133,9 +133,20 @@ async function saveSectionVisibility(values) {
   });
 }
 
+async function getIconWheelVisibility() {
+  const rows = (await query('SELECT enabled FROM site_sections WHERE section_key = ?', ['icon-wheel'])).rows;
+  return rows.length ? Boolean(rows[0].enabled) : true;
+}
+
+const saveIconWheelVisibility = (enabled) =>
+  query(
+    'INSERT INTO site_sections (section_key, enabled) VALUES (?, ?) ON DUPLICATE KEY UPDATE enabled = VALUES(enabled)',
+    ['icon-wheel', enabled ? 1 : 0]
+  );
+
 // ---- public site ---------------------------------------------------------
 async function getPublicData() {
-  const [profile, projects, skills, experience, education, certificates, achievements, socials, reviews, photoVersion, sectionSettings] = await Promise.all([
+  const [profile, projects, skills, experience, education, certificates, achievements, socials, reviews, photoVersion, sectionSettings, iconWheelEnabled] = await Promise.all([
     getProfile(),
     query('SELECT * FROM projects ORDER BY sort_order, id'),
     query('SELECT * FROM skills ORDER BY sort_order, id'),
@@ -147,6 +158,7 @@ async function getPublicData() {
     query('SELECT * FROM reviews WHERE visible = 1 ORDER BY featured DESC, sort_order, id'),
     getPhotoVersion(),
     getSectionVisibility(),
+    getIconWheelVisibility(),
   ]);
   const projectRows = projects.rows.map((row) => {
     const project = withTech(row);
@@ -186,6 +198,7 @@ async function getPublicData() {
     photoVersion,
     techFilters: [...techSet].sort((a, b) => a.localeCompare(b)),
     visibleSections,
+    iconWheelEnabled,
   };
 }
 
@@ -233,7 +246,7 @@ async function counts() {
 
 module.exports = {
   list, get, create, update, remove, move,
-  getSectionVisibility, saveSectionVisibility, getSectionAdminData,
+  getSectionVisibility, saveSectionVisibility, getSectionAdminData, getIconWheelVisibility, saveIconWheelVisibility,
   getProfile, saveProfile, getPublicData, getPhotoVersion, getPhoto, savePhoto, deletePhoto,
   addMessage, listMessages, markMessageRead, deleteMessage, counts,
 };

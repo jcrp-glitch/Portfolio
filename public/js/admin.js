@@ -113,29 +113,30 @@
   });
 
   /* ---------- mobile sidebar (off-canvas) ---------- */
-  const sidebar = $('#sidebar');
+  const sidebar = $('#sidebar') || $('#side');
   const scrim = $('[data-sidebar-scrim]');
-  const opener = $('[data-sidebar-open]');
+  const opener = $('[data-sidebar-open]') || $('[data-side-toggle]');
   const adminLayout = $('#admin-layout');
   const desktopSidebar = matchMedia('(min-width: 1024px)');
   function setSidebar(open) {
     if (!sidebar) return;
     sidebar.dataset.open = String(open);
-    sidebar.inert = !open && !desktopSidebar.matches;
+    sidebar.inert = !open;
     if (scrim) scrim.classList.toggle('hidden', !open);
     if (opener) opener.setAttribute('aria-expanded', String(open));
     if (adminLayout) adminLayout.dataset.sidebarCollapsed = String(desktopSidebar.matches && !open);
+    if (adminLayout && desktopSidebar.matches) adminLayout.style.gridTemplateColumns = open ? '16rem minmax(0, 1fr)' : '0 minmax(0, 1fr)';
     document.body.style.overflow = open && !desktopSidebar.matches ? 'hidden' : '';
     if (open && !desktopSidebar.matches) $('[data-sidebar-close]', sidebar)?.focus();
   }
   setSidebar(desktopSidebar.matches);
   document.addEventListener('click', (e) => {
-    if (e.target.closest('[data-sidebar-open]')) setSidebar(sidebar.dataset.open !== 'true');
+    if (e.target.closest('[data-sidebar-open], [data-side-toggle]')) setSidebar(sidebar.dataset.open !== 'true');
     else if (e.target.closest('[data-sidebar-close]') || e.target.closest('[data-sidebar-scrim]')) {
       setSidebar(false);
       opener?.focus();
     }
-    else if (sidebar && sidebar.dataset.open === 'true' && e.target.closest('#sidebar a')) setSidebar(false);
+    else if (sidebar && sidebar.dataset.open === 'true' && e.target.closest('#sidebar a, #side a')) setSidebar(false);
   });
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || sidebar?.dataset.open !== 'true' || desktopSidebar.matches) return;

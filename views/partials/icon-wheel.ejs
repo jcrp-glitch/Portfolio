@@ -1,0 +1,108 @@
+<%
+  var wheelIcons = [
+    { id: 'top', label: 'Home', shapes: [
+      { points: [[-40,-2],[0,-36],[40,-2]], closed: false },
+      { points: [[-29,-10],[-29,36],[29,36],[29,-10]], closed: false },
+      { points: [[-9,36],[-9,12],[9,12],[9,36]], closed: false },
+    ] },
+    { id: 'about', label: 'About', shapes: [
+      { circle: [0,-18,17] },
+      { points: [[-32,36],[-31.61,31.31],[-30.43,26.73],[-28.51,22.38],[-25.89,18.37],[-22.63,14.79],[-18.81,11.73],[-14.53,9.27],[-9.89,7.47],[-5.01,6.37],[0,6],[5.01,6.37],[9.89,7.47],[14.53,9.27],[18.81,11.73],[22.63,14.79],[25.89,18.37],[28.51,22.38],[30.43,26.73],[31.61,31.31],[32,36]], closed: true },
+    ] },
+    { id: 'projects', label: 'Projects', shapes: [
+      { points: [[-38,-30],[-12,-30],[-4,-20],[38,-20],[38,30],[-38,30]], closed: true },
+      { points: [[-38,-7],[38,-7]], closed: false },
+    ] },
+    { id: 'skills', label: 'Skills', shapes: [
+      { points: [[28.01,-7.51],[39.51,-6.26],[39.51,6.26],[28.01,7.51],[25.11,14.5],[32.36,23.51],[23.51,32.36],[14.5,25.11],[7.51,28.01],[6.26,39.51],[-6.26,39.51],[-7.51,28.01],[-14.5,25.11],[-23.51,32.36],[-32.36,23.51],[-25.11,14.5],[-28.01,7.51],[-39.51,6.26],[-39.51,-6.26],[-28.01,-7.51],[-25.11,-14.5],[-32.36,-23.51],[-23.51,-32.36],[-14.5,-25.11],[-7.51,-28.01],[-6.26,-39.51],[6.26,-39.51],[7.51,-28.01],[14.5,-25.11],[23.51,-32.36],[32.36,-23.51],[25.11,-14.5]], closed: true },
+      { circle: [0,0,12] },
+    ] },
+    { id: 'experience', label: 'Experience', shapes: [
+      { points: [[-38,-17],[38,-17],[38,32],[-38,32]], closed: true },
+      { points: [[-14,-17],[-14,-31],[14,-31],[14,-17]], closed: false },
+      { points: [[-38,4],[38,4]], closed: false },
+      { points: [[-6,-2],[6,-2],[6,10],[-6,10]], closed: true },
+    ] },
+    { id: 'education', label: 'Education', shapes: [
+      { points: [[-43,-12],[0,-31],[43,-12],[0,7]], closed: true },
+      { points: [[-24,-2],[-24,22],[-23.7,23.72],[-22.83,25.4],[-21.38,26.99],[-19.42,28.47],[-16.97,29.78],[-14.11,30.9],[-10.9,31.8],[-7.42,32.46],[-3.75,32.86],[0,33],[3.75,32.86],[7.42,32.46],[10.9,31.8],[14.11,30.9],[16.97,29.78],[19.42,28.47],[21.38,26.99],[22.83,25.4],[23.7,23.72],[24,22],[24,-2]], closed: false },
+      { points: [[43,-12],[43,18]], closed: false },
+      { circle: [43,23,4] },
+    ] },
+    { id: 'certificates', label: 'Certificates', shapes: [
+      { points: [[2,26],[-39,26],[-39,-32],[39,-32],[39,10]], closed: false },
+      { points: [[-26,-18],[26,-18]], closed: false },
+      { points: [[-26,-5],[12,-5]], closed: false },
+      { points: [[-26,9],[0,9]], closed: false },
+      { circle: [23,19,12] },
+      { points: [[17,29],[14,42],[23,37],[32,42],[29,29]], closed: false },
+    ] },
+    { id: 'achievements', label: 'Achievements', shapes: [
+      { points: [[-21,-35],[21,-35],[21,-12],[20.74,-8.56],[19.97,-5.2],[18.71,-2.01],[16.99,0.93],[14.85,3.56],[12.34,5.8],[9.53,7.6],[6.49,8.92],[3.29,9.73],[0,10],[-3.29,9.73],[-6.49,8.92],[-9.53,7.6],[-12.34,5.8],[-14.85,3.56],[-16.99,0.93],[-18.71,-2.01],[-19.97,-5.2],[-20.74,-8.56],[-21,-12]], closed: true },
+      { points: [[-21,-31],[-23.5,-30.84],[-25.94,-30.36],[-28.26,-29.58],[-30.4,-28.52],[-32.31,-27.19],[-33.94,-25.64],[-35.26,-23.9],[-36.22,-22.02],[-36.8,-20.03],[-37,-18],[-36.8,-15.97],[-36.22,-13.98],[-35.26,-12.1],[-33.94,-10.36],[-32.31,-8.81],[-30.4,-7.48],[-28.26,-6.42],[-25.94,-5.64],[-23.5,-5.16],[-21,-5]], closed: false },
+      { points: [[21,-31],[23.5,-30.84],[25.94,-30.36],[28.26,-29.58],[30.4,-28.52],[32.31,-27.19],[33.94,-25.64],[35.26,-23.9],[36.22,-22.02],[36.8,-20.03],[37,-18],[36.8,-15.97],[36.22,-13.98],[35.26,-12.1],[33.94,-10.36],[32.31,-8.81],[30.4,-7.48],[28.26,-6.42],[25.94,-5.64],[23.5,-5.16],[21,-5]], closed: false },
+      { points: [[0,10],[0,27]], closed: false },
+      { points: [[-19,27],[19,27],[19,37],[-19,37]], closed: true },
+    ] },
+    { id: 'reviews', label: 'Client Reviews', shapes: [
+      { points: [[-40,-35],[40,-35],[40,20],[-6,20],[-24,38],[-24,20],[-40,20]], closed: true },
+      { points: [[0,-25],[4.41,-14.07],[16.17,-13.25],[7.13,-5.68],[9.99,5.75],[0,-0.5],[-9.99,5.75],[-7.13,-5.68],[-16.17,-13.25],[-4.41,-14.07]], closed: true },
+    ] },
+    { id: 'contact', label: 'Contacts', shapes: [
+      { points: [[-40,-27],[40,-27],[40,27],[-40,27]], closed: true },
+      { points: [[-40,-27],[0,6],[40,-27]], closed: false },
+      { points: [[-40,27],[-12,-3]], closed: false },
+      { points: [[40,27],[12,-3]], closed: false },
+    ] },
+  ];
+  var wheelPath = function (points, closed) {
+    return points.map(function (point, index) { return (index ? 'L ' : 'M ') + point[0] + ' ' + point[1]; }).join(' ') + (closed ? ' Z' : '');
+  };
+  var initialWheelPage = typeof activePage === 'string' ? activePage : 'top';
+  var initialWheelIndex = wheelIcons.findIndex(function (item) { return item.id === initialWheelPage; });
+  if (initialWheelIndex < 0) initialWheelIndex = 0;
+-%>
+<aside class="icon-wheel-stage" aria-labelledby="icon-wheel-heading" data-icon-wheel data-wheel-initial="<%= wheelIcons[initialWheelIndex].id %>">
+  <h2 id="icon-wheel-heading" class="sr-only">Portfolio page navigation</h2>
+  <button class="icon-wheel__toggle" type="button" data-wheel-toggle aria-controls="icon-wheel-nav" aria-expanded="false" aria-label="Open page navigation">
+    <span data-wheel-toggle-glyph aria-hidden="true">+</span>
+  </button>
+  <nav id="icon-wheel-nav" class="icon-wheel" aria-label="Portfolio sections">
+    <div class="icon-wheel__visual" aria-hidden="false">
+      <svg class="icon-wheel__orbit" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <circle class="icon-wheel__orbit-line" cx="50" cy="50" r="48.5" />
+      </svg>
+      <svg class="icon-wheel__inner icon-wheel__inner--rotating" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <circle class="icon-wheel__inner-dashed" cx="50" cy="50" r="34" />
+      </svg>
+      <svg class="icon-wheel__inner" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <circle class="icon-wheel__inner-thin" cx="50" cy="50" r="31" />
+      </svg>
+      <div class="icon-wheel__center" aria-hidden="true">
+        <% wheelIcons.forEach(function (item, index) { %>
+          <span class="icon-wheel__title<%= index === initialWheelIndex ? ' is-active' : '' %>" data-wheel-title data-wheel-page="<%= item.id %>" aria-hidden="<%= index === initialWheelIndex ? 'false' : 'true' %>"><%= item.label.toUpperCase() %></span>
+          <span class="icon-wheel__counter<%= index === initialWheelIndex ? ' is-active' : '' %>" data-wheel-counter data-wheel-page="<%= item.id %>" aria-hidden="<%= index === initialWheelIndex ? 'false' : 'true' %>"><%= String(index + 1).padStart(2, '0') %> / 10</span>
+        <% }); %>
+      </div>
+      <div class="icon-wheel__rotor" data-wheel-rotor>
+        <% wheelIcons.forEach(function (item, index) { %>
+          <div class="icon-wheel__node<%= index === initialWheelIndex ? ' is-active' : '' %>" data-wheel-index="<%= index %>">
+            <a class="icon-wheel__link<%= index === initialWheelIndex ? ' is-active' : '' %>" data-wheel-link data-wheel-page="<%= item.id %>" href="#<%= item.id %>" aria-label="<%= item.label %> page<%= index === initialWheelIndex ? ', current page' : '' %>"<% if (index === initialWheelIndex) { %> aria-current="page"<% } %>>
+              <span class="icon-wheel__disc" aria-hidden="true">
+                <svg class="icon-wheel__icon" viewBox="-50 -50 100 100" focusable="false" aria-hidden="true">
+                  <g transform="scale(.8)">
+                    <% item.shapes.forEach(function (shape) { %>
+                      <% if (shape.circle) { %><circle cx="<%= shape.circle[0] %>" cy="<%= shape.circle[1] %>" r="<%= shape.circle[2] %>" />
+                      <% } else { %><path d="<%= wheelPath(shape.points, shape.closed) %>" />
+                      <% } %>
+                    <% }); %>
+                  </g>
+                </svg>
+              </span>
+            </a>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </nav>
+</aside>

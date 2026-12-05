@@ -11,8 +11,10 @@ const cloudinary = require('../services/cloudinary');
 const flash = (req, type, msg) => { req.session.flash = { type, msg }; };
 
 exports.dashboard = asyncHandler(async (req, res) => {
-  const [counts, sections] = await Promise.all([content.counts(), content.getSectionAdminData()]);
-  res.render('admin/dashboard', { title: 'Dashboard', active: 'dashboard', counts, sections });
+  const [counts, sections, iconWheelEnabled] = await Promise.all([
+    content.counts(), content.getSectionAdminData(), content.getIconWheelVisibility(),
+  ]);
+  res.render('admin/dashboard', { title: 'Dashboard', active: 'dashboard', counts, sections, iconWheelEnabled });
 });
 
 exports.saveSectionVisibility = asyncHandler(async (req, res) => {
@@ -20,6 +22,12 @@ exports.saveSectionVisibility = asyncHandler(async (req, res) => {
   const settings = Object.fromEntries(sections.map(({ key }) => [key, req.body[`section_${key}`] === 'on']));
   await content.saveSectionVisibility(settings);
   flash(req, 'success', 'Portfolio section visibility saved. Sections with no content remain hidden.');
+  res.redirect('/admin');
+});
+
+exports.saveIconWheelVisibility = asyncHandler(async (req, res) => {
+  await content.saveIconWheelVisibility(req.body.iconWheelEnabled === 'on');
+  flash(req, 'success', 'Icon wheel navigation visibility saved.');
   res.redirect('/admin');
 });
 

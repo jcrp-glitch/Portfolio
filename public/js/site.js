@@ -41,14 +41,27 @@
 
   /* First-visit loading screen. The session flag is set in the head before paint. */
   if (document.documentElement.classList.contains('intro-loading')) {
-    setTimeout(() => {
+    const revealLanding = async () => {
+      const portrait = $('.portrait-img');
+      if (portrait && !portrait.complete) {
+        await new Promise((resolve) => {
+          portrait.addEventListener('load', resolve, { once: true });
+          portrait.addEventListener('error', resolve, { once: true });
+        });
+      }
+      if (portrait?.decode) { try { await portrait.decode(); } catch { /* show the fallback portrait */ } }
+      if (document.fonts?.ready) await Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 900))]);
+      await new Promise((resolve) => setTimeout(resolve, 500));
       const loader = $('[data-intro-loader]');
+      document.documentElement.classList.add('intro-revealing');
       document.documentElement.classList.remove('intro-loading');
       if (loader) {
         loader.classList.add('is-leaving');
         setTimeout(() => loader.remove(), 650);
       }
-    }, 1850);
+      setTimeout(() => document.documentElement.classList.remove('intro-revealing'), 1000);
+    };
+    revealLanding();
   }
 
   /* ---------- popup navigation drawer ---------- */

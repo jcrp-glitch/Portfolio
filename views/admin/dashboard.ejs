@@ -58,4 +58,24 @@
     <div class="mt-5"><button class="btn btn-primary" type="submit"><%- icon('check', 'h-4 w-4') %>Save visibility</button></div>
   </form>
 </section>
+
+<section class="panel" aria-labelledby="icon-wheel-title">
+  <div class="mb-5">
+    <p class="eyebrow">Public site navigation</p>
+    <h2 id="icon-wheel-title" class="mt-3">Icon wheel navigation</h2>
+    <p class="mt-2 text-sm text-muted-foreground">Show or hide the floating page wheel on your public portfolio.</p>
+  </div>
+  <form method="post" action="/admin/icon-wheel">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="section-toggle-card">
+      <span class="min-w-0">
+        <strong class="block">Display icon wheel</strong>
+        <span class="mt-1 block text-sm text-muted-foreground">The lower-right navigation wheel that follows the active page.</span>
+        <span class="mt-2 block text-xs text-muted-foreground"><%= iconWheelEnabled ? 'On' : 'Off' %></span>
+      </span>
+      <span class="section-toggle-control"><input type="checkbox" name="iconWheelEnabled" <%= iconWheelEnabled ? 'checked' : '' %>><span aria-hidden="true"></span><span class="sr-only"><%= iconWheelEnabled ? 'On' : 'Off' %></span></span>
+    </label>
+    <div class="mt-5"><button class="btn btn-primary" type="submit"><%- icon('check', 'h-4 w-4') %>Save navigation</button></div>
+  </form>
+</section>
 <%- include('../partials/admin-foot') %>
